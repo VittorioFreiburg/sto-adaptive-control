@@ -54,17 +54,17 @@ def generate_nominal_figure():
     d_fast = sio.loadmat(str(DATA_DIR / 'data_fast_theorem74.mat'))
     
     E_pe = d_nom['E_pe'] # 3 x 40000
-    N_steps = E_pe.shape[1]
-    steps = np.arange(1, N_steps + 1)
     theta_final_pe = d_nom['theta_final_pe']
     
     # Q1: How does ||theta_n - theta_*^lambda||_2 behave?
     # E_reg_fast in data_fast_theorem74.mat is integrated for 25,000 steps,
     # whereas the runs in data_part1_nominal.mat span 40,000 steps.
-    # Plot E_reg_fast over its actual simulated horizon without padding.
+    # Truncate all left-panel trajectories to the common 25,000-step horizon
+    # (all curves reach their stationary floor / bias plateau before ~13,000 steps).
     E_reg_fast = d_fast['E_reg_fast'].flatten()
-    E_reg_pe = E_reg_fast[:N_steps]
-    steps_reg = np.arange(1, len(E_reg_pe) + 1)
+    N_plot = min(E_pe.shape[1], len(E_reg_fast))
+    steps = np.arange(1, N_plot + 1)
+    E_reg_pe = E_reg_fast[:N_plot]
         
     # Q2: How closely does F_theta(x) = 0.80 x + 0.15 x^3 - theta^T Phi(x) match 0.80 x?
     x_eval = np.linspace(-2.2, 2.2, 500)
@@ -85,20 +85,20 @@ def generate_nominal_figure():
         'figure.autolayout': True
     })
     
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.2), dpi=300)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.8), dpi=300)
     
     # Left Panel: Parameter Convergence
-    ax1.semilogy(steps, E_pe[0, :], label=r'Unregularized to $\theta_{\rm opt}$ ($\lambda = 0$)',
+    ax1.semilogy(steps, E_pe[0, :N_plot], label=r'Unregularized to $\theta_{\rm opt}$ ($\lambda = 0$)',
                  color='red', linestyle='-', linewidth=1.8)
-    ax1.semilogy(steps, E_pe[1, :], label=r'Tiny Reg. to $\theta_{\rm opt}$ ($\lambda = 10^{-6}$, Prop. 7.7)',
+    ax1.semilogy(steps, E_pe[1, :N_plot], label=r'Tiny Reg. to $\theta_{\rm opt}$ ($\lambda = 10^{-6}$, Prop. 7.7)',
                  color='blue', linestyle=':', linewidth=2.0)
-    ax1.semilogy(steps, E_pe[2, :], label=r'Regularized to $\theta_{\rm opt}$ ($\lambda = 10^{-3}$, Prop. 7.7 Bias)',
+    ax1.semilogy(steps, E_pe[2, :N_plot], label=r'Regularized to $\theta_{\rm opt}$ ($\lambda = 10^{-3}$, Prop. 7.7 Bias)',
                  color='#EDB120', linestyle='--', linewidth=1.8)
-    ax1.semilogy(steps_reg, E_reg_pe, label=r'Regularized to $\theta_*^\lambda$ ($\lambda = 10^{-3}$, Thm. 5.2 / Prop. 7.7)',
+    ax1.semilogy(steps, E_reg_pe, label=r'Regularized to $\theta_*^\lambda$ ($\lambda = 10^{-3}$, Thm. 5.2 / Prop. 7.7)',
                  color='#0072BD', linestyle='-.', linewidth=2.0)
     
-    ax1.set_ylim([1e-5, 1e0])
-    ax1.set_xlim([1, N_steps])
+    ax1.set_ylim([1e-5, 5e0])
+    ax1.set_xlim([1, N_plot])
     ax1.set_xlabel(r'Adaptation Steps ($n$)')
     ax1.set_ylabel(r'Parameter Error Norm')
     ax1.set_title(r'Parameter Convergence ($\sigma = 0.18, x_{\rm ref} = 0$)')
