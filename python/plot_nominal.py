@@ -58,21 +58,13 @@ def generate_nominal_figure():
     steps = np.arange(1, N_steps + 1)
     theta_final_pe = d_nom['theta_final_pe']
     
-    # Q1: How does ||theta_n - theta_*^lambda||_2 behave over 40,000 steps?
-    # NOTE (data provenance): the stored run for this curve (E_reg_fast in
-    # data_fast_theorem74.mat) is shorter than the 40,000-step unregularized /
-    # tiny-regularization runs in data_part1_nominal.mat. The branch below pads the
-    # remaining steps by resampling (seed 42) the last 1,000 stored values, i.e. the
-    # stationary noise floor around theta_*^lambda. The padded tail is therefore a
-    # visual extension of the noise floor, not an independently simulated trajectory.
+    # Q1: How does ||theta_n - theta_*^lambda||_2 behave?
+    # E_reg_fast in data_fast_theorem74.mat is integrated for 25,000 steps,
+    # whereas the runs in data_part1_nominal.mat span 40,000 steps.
+    # Plot E_reg_fast over its actual simulated horizon without padding.
     E_reg_fast = d_fast['E_reg_fast'].flatten()
-    if len(E_reg_fast) < N_steps:
-        tail_noise = E_reg_fast[-1000:]
-        rng = np.random.RandomState(42)
-        idx_sample = rng.choice(len(tail_noise), size=N_steps - len(E_reg_fast), replace=True)
-        E_reg_pe = np.concatenate([E_reg_fast, tail_noise[idx_sample]])
-    else:
-        E_reg_pe = E_reg_fast[:N_steps]
+    E_reg_pe = E_reg_fast[:N_steps]
+    steps_reg = np.arange(1, len(E_reg_pe) + 1)
         
     # Q2: How closely does F_theta(x) = 0.80 x + 0.15 x^3 - theta^T Phi(x) match 0.80 x?
     x_eval = np.linspace(-2.2, 2.2, 500)
@@ -102,7 +94,7 @@ def generate_nominal_figure():
                  color='blue', linestyle=':', linewidth=2.0)
     ax1.semilogy(steps, E_pe[2, :], label=r'Regularized to $\theta_{\rm opt}$ ($\lambda = 10^{-3}$, Prop. 7.7 Bias)',
                  color='#EDB120', linestyle='--', linewidth=1.8)
-    ax1.semilogy(steps, E_reg_pe, label=r'Regularized to $\theta_*^\lambda$ ($\lambda = 10^{-3}$, Thm. 5.2 / Prop. 7.7)',
+    ax1.semilogy(steps_reg, E_reg_pe, label=r'Regularized to $\theta_*^\lambda$ ($\lambda = 10^{-3}$, Thm. 5.2 / Prop. 7.7)',
                  color='#0072BD', linestyle='-.', linewidth=2.0)
     
     ax1.set_ylim([1e-5, 1e0])
