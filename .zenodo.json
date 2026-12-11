@@ -1,6 +1,6 @@
 {
-  "title": "Autonomous Neural Adaptive Control as a Self-Consistent Transfer Operator (Numerical Reproduction Suite)",
-  "description": "Official simulation suite, Ulam-Galerkin transfer-operator discretization solvers, statistical linear-response verification scripts, precomputed Monte Carlo datasets, and figure generation scripts for the paper 'Autonomous Neural Adaptive Control as a Self-Consistent Transfer Operator' by Stefano Galatolo and Vittorio Lippi (submitted to Journal of Nonlinear Science). Reproduces all numerical experiments in Section 8, including autonomous online adaptation, multi-timescale exponential relaxation, Proposition 7.7 Tikhonov regularization shifts, linear-response decomposition D\\overline{G}(\\theta_*) = H_* + C_* R_* B_*, weak vs. persistent stochastic excitation, two-phase deployment Action Error recovery, loss of linear stability across \\delta_c, and non-convex neural MLP compensation.",
+  "title": "Autonomous Adaptive Control as a Self-Consistent Transfer Operator — Code and Reproducibility Archive",
+  "description": "Official simulation suite, Ulam transfer-operator discretization solvers, statistical linear-response verification scripts, precomputed Monte Carlo datasets, figure generation scripts, and supplementary reproducibility documentation (docs/supplementary_reproducibility.pdf) for the paper 'Autonomous Adaptive Control as a Self-Consistent Transfer Operator' by Stefano Galatolo and Vittorio Lippi (arXiv:2611.15649; submitted to the Journal of Machine Learning Research). Reproduces all numerical experiments in Section 8 and Sections S1–S3, including autonomous online adaptation, multi-timescale exponential relaxation, Proposition 29 Tikhonov regularization shifts, linear-response decomposition D\\overline{G}(\\theta_*) = H_* + C_* R_* B_*, weak vs. persistent stochastic excitation, two-phase deployment Action Error recovery and invariance-residual ablation, loss of linear stability across \\delta_c, and non-convex neural MLP compensation.",
   "upload_type": "software",
   "creators": [
     {
@@ -15,18 +15,27 @@
     }
   ],
   "keywords": [
-    "Self-Consistent Transfer Operator",
-    "Autonomous Neural Adaptive Control",
-    "Linear Response Theory",
-    "Barycentric State-Parameter Formulation",
-    "Perron-Frobenius Operator",
-    "Ulam Discretization",
-    "Brouwer Degree Theory",
-    "Time-Scale Separation",
-    "Action Error",
-    "Persistent Excitation",
-    "Coupled Dynamical Systems",
-    "Journal of Nonlinear Science"
+    "self-consistent transfer operators",
+    "adaptive control",
+    "linear response",
+    "action error",
+    "coupled dynamical systems",
+    "Duffing oscillator",
+    "Ulam method"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2611.15649",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "https://github.com/VittorioFreiburg/sto-adaptive-control",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    }
   ],
   "license": "mit",
   "access_right": "open"

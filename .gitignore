@@ -1,5 +1,5 @@
 # ==============================================================================
-# .gitignore -- STO neural adaptive control reproduction suite
+# .gitignore -- STO adaptive control reproducibility suite
 #
 # Strategy: WHITELIST at the repository root. Everything in the root is ignored
 # unless it is explicitly listed below, so scratch scripts, review material,
@@ -31,9 +31,24 @@
 
 # --- 3. Inside published directories: drop generated / scratch content --------
 
-# LaTeX build artefacts (paper/ keeps the .tex sources only; the compiled PDF is on arXiv)
+# LaTeX build artifacts anywhere in the repository (paper/ keeps .tex sources;
+# docs/ keeps compiled archival PDFs only)
+*.aux
+*.bbl
+*.blg
+*.dvi
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.tcp
+*.thm
+*.toc
 /paper/*
 !/paper/*.tex
+!/paper/*.bib
+!/paper/*.sty
+/docs/*.log
 
 # Python / MATLAB / editor caches and autosaves
 __pycache__/
@@ -45,8 +60,16 @@ __pycache__/
 slprj/
 
 # Local-only text logs outside results/ (results/*.log are kept as reference output)
-/matlab/*.log
-/python/*.log
+*.log
+!/results/*.log
+
+# Secrets / local environment / IDE settings
+.env
+.env.*
+*.pem
+*.key
+.vscode/
+.idea/
 
 # Only the six README screenshots are tracked under assets/
 /assets/*
@@ -56,5 +79,7 @@ slprj/
 Thumbs.db
 ehthumbs.db
 Desktop.ini
+desktop.ini
 .DS_Store
 ._*
+~$*

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use this software or simulation suite, please cite the accompanying paper and this repository."
-title: "Autonomous Neural Adaptive Control as a Self-Consistent Transfer Operator (Numerical Reproduction Suite)"
+message: "If you use this software, simulation suite, or reproducibility archive, please cite the accompanying paper and this repository."
+title: "Autonomous Adaptive Control as a Self-Consistent Transfer Operator — Code and Reproducibility Archive"
 type: software
 authors:
   - family-names: "Galatolo"
@@ -20,27 +20,34 @@ contact:
     email: "vittorio.lippi@calejo.ai"
 abstract: >-
   Official simulation suite, Ulam transfer-operator discretization solvers,
-  statistical linear-response verification, precomputed Monte Carlo datasets,
-  and figure reproduction scripts for the paper 'Autonomous Neural Adaptive
-  Control as a Self-Consistent Transfer Operator' by Stefano Galatolo and
-  Vittorio Lippi (submitted to Journal of Nonlinear Science).
+  statistical linear-response verification scripts, precomputed Monte Carlo
+  datasets, figure reproduction scripts, and supplementary reproducibility
+  documentation for the paper 'Autonomous Adaptive Control as a
+  Self-Consistent Transfer Operator' by Stefano Galatolo and Vittorio Lippi
+  (arXiv:2611.15649, submitted to the Journal of Machine Learning Research).
 keywords:
-  - "self-consistent transfer operator"
+  - "self-consistent transfer operators"
   - "adaptive control"
-  - "neural network control"
   - "linear response"
-  - "barycentric formulation"
-  - "Brouwer degree"
-  - "time-scale separation"
   - "action error"
-  - "persistent excitation"
   - "coupled dynamical systems"
-  - "Ulam discretization"
+  - "Duffing oscillator"
+  - "Ulam method"
 repository-code: "https://github.com/VittorioFreiburg/sto-adaptive-control"
 license: MIT
-version: 1.0.0
-doi: "10.5281/zenodo.24112629"
-date-released: "2026-11-10"
+version: "1.1.0"
+doi: "10.5281/zenodo.24112628"
+date-released: "2026-12-11"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24112628"
+    description: "Zenodo Concept DOI (all versions)"
+  - type: doi
+    value: "10.48550/arXiv.2611.15649"
+    description: "arXiv preprint DOI"
+  - type: url
+    value: "https://arxiv.org/abs/2611.15649"
+    description: "arXiv preprint (arXiv:2611.15649)"
 preferred-citation:
   type: article
   authors:
@@ -52,6 +59,14 @@ preferred-citation:
       given-names: "Vittorio"
       affiliation: "Calejo Hybrid Intelligence AB"
       orcid: "https://orcid.org/0000-0001-5520-8974"
-  title: "Autonomous Neural Adaptive Control as a Self-Consistent Transfer Operator"
-  journal: "Journal of Nonlinear Science (submitted)"
+  title: "Autonomous Adaptive Control as a Self-Consistent Transfer Operator"
+  journal: "Journal of Machine Learning Research (submitted)"
   year: 2026
+  identifiers:
+    - type: other
+      value: "arXiv:2611.15649"
+      description: "arXiv preprint identifier"
+    - type: doi
+      value: "10.48550/arXiv.2611.15649"
+      description: "arXiv preprint DOI"
+  url: "https://arxiv.org/abs/2611.15649"

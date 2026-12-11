@@ -229,71 +229,76 @@ def generate_figure4():
     # PLOTTING
     # =========================================================================
     plt.rcParams.update({
-        'font.size': 10,
-        'axes.labelsize': 11,
-        'axes.titlesize': 11,
-        'legend.fontsize': 8.5,
-        'xtick.labelsize': 9.5,
-        'ytick.labelsize': 9.5,
+        'font.size': 14.6,
+        'axes.labelsize': 15.0,
+        'axes.titlesize': 14.6,
+        'legend.fontsize': 14.6,
+        'xtick.labelsize': 14.6,
+        'ytick.labelsize': 14.6,
         'mathtext.fontset': 'cm'
     })
 
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(14.5, 4.2), dpi=300)
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(9.5, 3.7), dpi=300)
 
-    # Panel (a): Odd Mode Relaxation
-    ax1.semilogy(steps_vec, np.linalg.norm(dtheta_odd_0) * np.exp(-delta_lr * rate_H_odd * steps_vec),
-                 'r--', linewidth=2.0, label=rf'Frozen Hessian $H_*$ ($\lambda = {rate_H_odd:.3f}$)')
-    ax1.semilogy(steps_vec, np.linalg.norm(dtheta_odd_0) * np.exp(-delta_lr * rate_J_odd * steps_vec),
-                 'k-', linewidth=2.2, label=rf'Full $D\overline{{G}}(\theta_*) = H_* + C_*R_*B_*$ ($\lambda = {rate_J_odd:.3f}$)')
+    # Panel (a): Odd Mode Relaxation (exact discrete-time linear multipliers 1 - delta * lambda_j)
+    ax1.semilogy(steps_vec, np.linalg.norm(dtheta_odd_0) * ((1.0 - delta_lr * rate_H_odd) ** steps_vec),
+                 'r--', linewidth=2.0, label=rf'Frozen ({rate_H_odd:.4f})')
+    ax1.semilogy(steps_vec, np.linalg.norm(dtheta_odd_0) * ((1.0 - delta_lr * rate_J_odd) ** steps_vec),
+                 'k-', linewidth=2.2, label=rf'Full ({rate_J_odd:.4f})')
     ax1.semilogy(steps_vec, err_ulam_odd, 'b-.', linewidth=1.8,
-                 label=r'Deterministic discretized STO orbit $\Phi_\delta(\mu_n,\theta_n)$')
+                 label=r'Ulam $\Phi_\delta$')
     ax1.semilogy(steps_vec, err_part_odd, color=[0.0, 0.65, 0.3], linestyle=':', linewidth=1.8,
-                 label=r'Particle Ensemble ($N = 10^5$)')
-    ax1.set_ylim([1e-4, 2e-1])
+                 label=r'Particle ($10^5$)')
+    ax1.set_ylim([1e-4, 8e1])
+    ax1.set_yticks([1e-4, 1e-3, 1e-2, 1e-1, 1e0, 1e1])
     ax1.set_xlim([0, N_steps_lr])
-    ax1.set_xlabel(r'Adaptation Steps $n$ [-]')
-    ax1.set_ylabel(r'Parameter Error $\|\theta_n - \theta_*\|$ [-]')
-    ax1.set_title(r'(a) Linear Response Speedup: Odd Mode ($\psi_2(x) = x$)')
+    ax1.set_xticks([0, 400, 800])
+    ax1.set_xlabel(r'Steps $n$')
+    ax1.set_ylabel(r'Error $\|\theta_n - \theta_*\|$')
+    ax1.set_title(r'(a) Odd Mode ($\psi_2=x$)')
     ax1.grid(True, which='both', linestyle=':', alpha=0.6)
-    ax1.legend(loc='upper right')
+    ax1.legend(loc='upper right', handlelength=1.0, handletextpad=0.4, borderpad=0.25, labelspacing=0.2)
 
     # Panel (b): Slowest Even-Mode Relaxation
-    ax2.semilogy(steps_vec, np.linalg.norm(v_slow_even) * np.exp(-delta_lr * rate_H_ev * steps_vec),
-                 'r--', linewidth=2.0, label=rf'Frozen Hessian $\lambda_{{\min}}(H_{{\rm even}}) = {rate_H_ev:.3f}$')
-    ax2.semilogy(steps_vec, np.linalg.norm(v_slow_even) * np.exp(-delta_lr * rate_J_ev * steps_vec),
-                 'k-', linewidth=2.2, label=rf'Full $\lambda_{{\min}}(H_{{\rm even}}+C_*R_*B_*) = {rate_J_ev:.3f}$')
+    ax2.semilogy(steps_vec, np.linalg.norm(v_slow_even) * ((1.0 - delta_lr * rate_H_ev) ** steps_vec),
+                 'r--', linewidth=2.0, label=rf'Frozen ({rate_H_ev:.4f})')
+    ax2.semilogy(steps_vec, np.linalg.norm(v_slow_even) * ((1.0 - delta_lr * rate_J_ev) ** steps_vec),
+                 'k-', linewidth=2.2, label=rf'Full ({rate_J_ev:.4f})')
     ax2.semilogy(steps_vec, err_ulam_even, 'b-.', linewidth=1.8,
-                 label=r'Deterministic discretized STO orbit $\Phi_\delta(\mu_n,\theta_n)$')
-    ax2.set_ylim([2e-3, 1.2e-1])
+                 label=r'Ulam $\Phi_\delta$')
+    ax2.set_ylim([2e-3, 3.0e0])
     ax2.set_xlim([0, N_steps_lr])
-    ax2.set_xlabel(r'Adaptation Steps $n$ [-]')
-    ax2.set_ylabel(r'Parameter Error $\|\theta_n - \theta_*\|$ [-]')
-    ax2.set_title(r'(b) Linear Response Speedup: Even Mode ($\psi_{1,3} = 1, x^2$)')
+    ax2.set_xticks([0, 400, 800])
+    ax2.set_xlabel(r'Steps $n$')
+    ax2.set_title(r'(b) Even Mode ($\psi_{1,3}=1,x^2$)')
     ax2.grid(True, which='both', linestyle=':', alpha=0.6)
-    ax2.legend(loc='upper right')
+    ax2.legend(loc='upper right', handlelength=1.0, handletextpad=0.4, borderpad=0.25, labelspacing=0.2)
 
     # Panel (c): Stationary Density & Linear Response Sensitivity
-    l1 = ax3.plot(x_grid, mu_star_lr / dx, 'b-', linewidth=1.8, label=r'Stationary Density $\mu_{\theta_*}(x)$')
-    ax3.set_xlabel(r'Physical State $x$ [-]')
-    ax3.set_ylabel(r'Probability Density $\mu_{\theta_*}(x)$ [$x^{-1}$]', color='b')
+    l1 = ax3.plot(x_grid, mu_star_lr / dx, 'b-', linewidth=1.8, label=r'$\mu_{\theta_*}(x)$')
+    ax3.set_xlabel(r'State $x$')
+    ax3.set_ylabel(r'$\mu_{\theta_*}(x)$ [$x^{-1}$]', color='b')
     ax3.tick_params(axis='y', labelcolor='b')
     ax3.set_xlim([-2, 2])
+    ax3.set_ylim([-0.05, 2.30])
+    ax3.set_yticks([0.0, 0.5, 1.0, 1.5, 2.0])
     ax3.grid(True, which='both', linestyle=':', alpha=0.6)
 
     ax3_right = ax3.twinx()
-    l2 = ax3_right.plot(x_grid, dmu_dtheta1 / dx, 'r-', linewidth=1.8, label=r'Linear Response $D_{\theta_1}\mu_{\theta_*}(x)$')
-    ax3_right.axhline(0, color='k', linestyle=':', linewidth=1.0)
-    ax3_right.set_ylabel(r'Sensitivity $[R_* B_* e_2](x)$ [$x^{-1}$]', color='r')
+    l2 = ax3_right.plot(x_grid, dmu_dtheta1 / dx, 'r-', linewidth=1.8, label=r'$D_{\theta_1}\mu_{\theta_*}(x)$')
+    ax3_right.axhline(0, color='k', linestyle=':', linewidth=1.2)
+    ax3_right.set_ylabel(r'$[R_* B_* e_2](x)$ [$x^{-1}$]', color='r')
     ax3_right.tick_params(axis='y', labelcolor='r')
+    ax3_right.set_ylim([-0.95, 4.55])
+    ax3_right.set_yticks([0, 1, 2, 3, 4])
 
-    # Panel (c) title using raw string and mathtext
-    ax3.set_title(r"(c) Stationary Density & Linear Response $R_*B_*$")
+    ax3.set_title(r'(c) Density & $R_*B_*$')
 
     lines = l1 + l2
     labels = [l.get_label() for l in lines]
-    ax3.legend(lines, labels, loc='upper left')
+    ax3.legend(lines, labels, loc='upper right', ncol=1, handlelength=1.0, handletextpad=0.4, borderpad=0.25, labelspacing=0.2)
 
-    fig.tight_layout()
+    fig.tight_layout(pad=0.35, w_pad=0.7)
     output_pdf = str(FIG_DIR / 'fig_linear_response_contribution.pdf')
     fig.savefig(output_pdf, format='pdf', bbox_inches='tight')
     plt.close(fig)

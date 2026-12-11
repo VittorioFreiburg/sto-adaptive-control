@@ -76,39 +76,40 @@ def generate_nominal_figure():
     drift_reg   = 0.8 * x_eval + 0.15 * x_eval**3 - np.dot(theta_final_pe[:, 2], phi_eval)
     
     plt.rcParams.update({
-        'font.size': 11,
-        'axes.labelsize': 12,
-        'axes.titlesize': 12,
-        'legend.fontsize': 10,
-        'xtick.labelsize': 10,
-        'ytick.labelsize': 10,
-        'figure.autolayout': True
+        'font.size': 12.5,
+        'axes.labelsize': 13.5,
+        'axes.titlesize': 13.5,
+        'legend.fontsize': 12.0,
+        'xtick.labelsize': 12.5,
+        'ytick.labelsize': 12.5,
+        'mathtext.fontset': 'cm'
     })
     
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.8), dpi=300)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.0, 3.6), dpi=300)
     
     # Left Panel: Parameter Convergence
-    ax1.semilogy(steps, E_pe[0, :N_plot], label=r'Unregularized to $\theta_{\rm opt}$ ($\lambda = 0$)',
+    ax1.semilogy(steps, E_pe[0, :N_plot], label=r'Unreg. to $\theta_{\rm opt}$ ($\lambda = 0$)',
                  color='red', linestyle='-', linewidth=1.8)
-    ax1.semilogy(steps, E_pe[1, :N_plot], label=r'Tiny Reg. to $\theta_{\rm opt}$ ($\lambda = 10^{-6}$, Prop. 7.7)',
+    ax1.semilogy(steps, E_pe[1, :N_plot], label=r'Tiny reg. to $\theta_{\rm opt}$ ($\lambda = 10^{-6}$)',
                  color='blue', linestyle=':', linewidth=2.0)
-    ax1.semilogy(steps, E_pe[2, :N_plot], label=r'Regularized to $\theta_{\rm opt}$ ($\lambda = 10^{-3}$, Prop. 7.7 Bias)',
+    ax1.semilogy(steps, E_pe[2, :N_plot], label=r'Reg. to $\theta_{\rm opt}$ ($\lambda = 10^{-3}$)',
                  color='#EDB120', linestyle='--', linewidth=1.8)
-    ax1.semilogy(steps, E_reg_pe, label=r'Regularized to $\theta_*^\lambda$ ($\lambda = 10^{-3}$, Thm. 5.2 / Prop. 7.7)',
+    ax1.semilogy(steps, E_reg_pe, label=r'Reg. to $\hat{\theta}_*^\lambda$ ($\lambda = 10^{-3}$)',
                  color='#0072BD', linestyle='-.', linewidth=2.0)
     
-    ax1.set_ylim([1e-5, 5e0])
+    ax1.set_ylim([1e-5, 1e3])
     ax1.set_xlim([1, N_plot])
-    ax1.set_xlabel(r'Adaptation Steps ($n$)')
+    ax1.set_xticks([0, 5000, 10000, 15000, 20000, 25000])
+    ax1.set_xlabel(r'Adaptation Steps $n$')
     ax1.set_ylabel(r'Parameter Error Norm')
-    ax1.set_title(r'Parameter Convergence ($\sigma = 0.18, x_{\rm ref} = 0$)')
+    ax1.set_title(r'Parameter Convergence ($\sigma = 0.18$)')
     ax1.grid(True, which='both', linestyle=':', alpha=0.6)
-    ax1.legend(loc='upper right')
+    ax1.legend(loc='upper right', borderpad=0.35, labelspacing=0.25)
     
     # Right Panel: Closed-Loop Drift Return Map
-    ax2.plot(x_eval, drift_target, 'k-', linewidth=2.0, label='Target Drift ($0.8x$)')
+    ax2.plot(x_eval, drift_target, 'k-', linewidth=2.0, label=r'Target Drift ($0.8x$)')
     ax2.plot(x_eval, drift_unreg, 'r--', linewidth=1.8, label=r'Unregularized ($\lambda = 0$)')
-    ax2.plot(x_eval, drift_tiny, 'b:', linewidth=2.0, label=r'Tiny Reg. ($\lambda = 10^{-6}$, Prop. 7.7)')
+    ax2.plot(x_eval, drift_tiny, 'b:', linewidth=2.0, label=r'Tiny reg. ($\lambda = 10^{-6}$)')
     ax2.plot(x_eval, drift_reg, color='#EDB120', linestyle='-.', linewidth=1.8, label=r'Regularized ($\lambda = 10^{-3}$)')
     
     ax2.set_xlim([-2.2, 2.2])
@@ -117,7 +118,7 @@ def generate_nominal_figure():
     ax2.set_ylabel(r'Deterministic Drift $F_\theta(x_n)$')
     ax2.set_title(r'Closed-Loop Drift Return Map')
     ax2.grid(True, which='both', linestyle=':', alpha=0.6)
-    ax2.legend(loc='upper left')
+    ax2.legend(loc='lower right', borderpad=0.35, labelspacing=0.25)
     
     fig.tight_layout()
     fig.savefig(str(FIG_DIR / 'fig_part1_nominal_convergence.pdf'), format='pdf', bbox_inches='tight')

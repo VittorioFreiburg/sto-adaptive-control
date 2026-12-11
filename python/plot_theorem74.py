@@ -74,54 +74,58 @@ def generate_plots():
     ]
 
     plt.rcParams.update({
-        'font.size': 11,
-        'axes.labelsize': 12,
-        'axes.titlesize': 12,
-        'legend.fontsize': 10,
-        'xtick.labelsize': 10,
-        'ytick.labelsize': 10,
-        'figure.autolayout': True
+        'font.size': 13.0,
+        'axes.labelsize': 14.0,
+        'axes.titlesize': 13.5,
+        'legend.fontsize': 12.5,
+        'xtick.labelsize': 13.0,
+        'ytick.labelsize': 13.0,
+        'mathtext.fontset': 'cm'
     })
 
     # ==========================================
     # FIGURE 3: fig_part1_timescale_and_reg.pdf
     # ==========================================
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.2), dpi=300)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.2, 3.65), dpi=300)
 
-    # Left panel: Exponential Convergence to theta_*^lambda across delta
+    # Left panel: Exponential Convergence to \hat{\theta}_*^\lambda across delta
     for i, d in enumerate(deltas):
         label_str = rf'$\delta = {d:.3f}$'
         if d > 1.0:
-            label_str += ' (Divergent, $\\delta > \\delta_c$)'
+            label_str += r' ($>\delta_c$, div.)'
         ax1.semilogy(steps, E_reg_sweep[i, :], label=label_str, color=colors[i], linewidth=1.8)
 
-    ax1.set_ylim([1e-4, 1e1])
+    ax1.set_ylim([1e-4, 1e3])
+    ax1.set_yticks([1e-4, 1e-2, 1e0, 1e2])
     ax1.set_xlim([1, N_steps])
-    ax1.set_xlabel('Adaptation Steps ($n$)')
-    ax1.set_ylabel(r'$\|\theta_n - \theta_*^\lambda\|$')
-    ax1.set_title(r'Local exponential convergence to $\theta^\lambda_*$ ($\lambda=10^{-3}$, $\sigma=0.18$)')
+    ax1.set_xticks([0, 5000, 10000, 15000])
+    ax1.set_xlabel('Adaptation Steps $n$')
+    ax1.set_ylabel(r'$\|\theta_n - \hat{\theta}_*^\lambda\|$')
+    ax1.set_title(r'Time-Scale Scaling ($\lambda=10^{-3}, \sigma=0.18$)')
     ax1.grid(True, which='both', linestyle=':', alpha=0.6)
-    ax1.legend(loc='upper right')
+    ax1.legend(loc='upper right', ncol=1, handlelength=1.2, borderpad=0.28, labelspacing=0.22)
 
     # Right panel: Direct comparison unregularized vs regularized
-    ax2.semilogy(steps, E_unreg_d05, label=r'Unregularized to $\theta_{\rm opt}$ ($\lambda = 0$)',
+    ax2.semilogy(steps, E_unreg_d05, label=r'Unreg. to $\theta_{\rm opt}$ ($\lambda = 0$)',
                  color='#D95319', linestyle='-', linewidth=2.0)
-    ax2.semilogy(steps, E_opt_sweep[2, :], label=r'Regularized to $\theta_{\rm opt}$ ($\lambda = 10^{-3}$, Prop. 7.7 Bias)',
+    ax2.semilogy(steps, E_opt_sweep[2, :], label=r'Reg. to $\theta_{\rm opt}$ ($\lambda = 10^{-3}$)',
                  color='#EDB120', linestyle='--', linewidth=1.8)
     if 'E_opt_lam5' in data:
         E_opt_lam5 = data['E_opt_lam5'].flatten()
-        ax2.semilogy(steps, E_opt_lam5, label=r'Ablation to $\theta_{\rm opt}$ ($\lambda = 5\times 10^{-3}$, Prop. 7.7)',
+        ax2.semilogy(steps, E_opt_lam5, label=r'Reg. to $\theta_{\rm opt}$ ($\lambda = 5\times 10^{-3}$)',
                      color='#77AC30', linestyle=':', linewidth=1.8)
-    ax2.semilogy(steps, E_reg_sweep[2, :], label=r'Regularized to $\theta_*^\lambda$ ($\lambda = 10^{-3}$, Thm. 5.2 / Prop. 7.7 (local))',
+    ax2.semilogy(steps, E_reg_sweep[2, :], label=r'Reg. to $\hat{\theta}_*^\lambda$ ($\lambda = 10^{-3}$)',
                  color='#0072BD', linestyle='-.', linewidth=2.0)
 
-    ax2.set_ylim([1e-4, 1e1])
+    ax2.set_ylim([1e-4, 1e3])
+    ax2.set_yticks([1e-4, 1e-2, 1e0, 1e2])
     ax2.set_xlim([1, N_steps])
-    ax2.set_xlabel('Adaptation Steps ($n$)')
+    ax2.set_xticks([0, 5000, 10000, 15000])
+    ax2.set_xlabel('Adaptation Steps $n$')
     ax2.set_ylabel('Distance to Target Parameter')
-    ax2.set_title(r'Equilibrium Bias vs Exponential Convergence ($\delta = 0.05$)')
+    ax2.set_title(r'Bias vs. Convergence ($\delta = 0.05$)')
     ax2.grid(True, which='both', linestyle=':', alpha=0.6)
-    ax2.legend(loc='upper right', fontsize=8.5)
+    ax2.legend(loc='upper right', borderpad=0.35, labelspacing=0.25)
 
     fig.tight_layout()
     fig.savefig(str(FIG_DIR / 'fig_part1_timescale_and_reg.pdf'), format='pdf', bbox_inches='tight')

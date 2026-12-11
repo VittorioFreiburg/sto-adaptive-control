@@ -1,27 +1,88 @@
-\documentclass[11pt]{article}
+\documentclass[twoside,11pt]{article}
+
+\usepackage{blindtext}
+
+
+% Any additional packages needed should be included after jmlr2e.
+% Note that jmlr2e.sty includes epsfig, amssymb, natbib and graphicx,
+% and defines many common macros, such as 'proof' and 'example'.
+%
+% It also sets the bibliographystyle to plainnat; for more information on
+% natbib citation styles, see the natbib documentation, a copy of which
+% is archived at http://www.jmlr.org/format/natbib.pdf
+
+% Available options for package jmlr2e are:
+%
+%   - abbrvbib : use abbrvnat for the bibliography style
+%   - nohyperref : do not load the hyperref package
+%   - preprint : remove JMLR specific information from the template,
+%         useful for example for posting to preprint servers.
+%
+% Example of using the package with custom options:
+%
+% \usepackage[abbrvbib, preprint]{jmlr2e}
+
+\usepackage{jmlr2e}
+
+
+% Definitions of handy macros can go here
+
+% SIAM Shared Information File for main_siam.tex and siam_supplement.tex
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{amssymb,mathtools}
 \usepackage{mathrsfs}
 \usepackage{bm}
-\usepackage{geometry}
 \usepackage{microtype}
 \usepackage{enumitem}
 \usepackage{booktabs}
+\usepackage{comment}
+\usepackage{showkeys}
+\usepackage{tabularx}
 \usepackage{tikz}
 \usetikzlibrary{positioning, fit, backgrounds, arrows.meta}
 %\usepackage{showkeys}
-\usepackage{xcolor}
-\usepackage{hyperref}
+\graphicspath{{../figures/}{./figures/}{./}}
 
-\geometry{margin=1in}
-% Figure PDFs live in ../figures/ in the repository layout. The extra search paths
-% also let the sources compile when the PDFs are placed next to the .tex files
-% (e.g. in a flat arXiv upload).
-\usepackage{graphicx}
-\graphicspath{{../figures/}{./}{figures/}}
+%\newsiamremark{remark}{Remark}
+%\newsiamremark{assumption}{Assumption}
+%\crefname{assumption}{Assumption}{Assumptions}
+%\crefname{remark}{Remark}{Remarks}
+%\AddToHook{env/assumption/begin}{\crefalias{theorem}{assumption}}
+%\AddToHook{env/remark/begin}{\crefalias{theorem}{remark}}
+
+\newcommand{\SM}{\mathrm{SM}}
+\newcommand{\Prob}{\mathcal{P}}
+\newcommand{\ProbThetaOne}{\mathcal{P}_{\Theta}^{1}}
+\newcommand{\STO}{\mathcal{L}}
+\newcommand{\Lin}{L}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\R}{\mathbb{R}}
+%\newcommand{\ThetaSet}{\boldsymbol{\Theta}}
+\newcommand{\ThetaSet}{\Theta}
+\newcommand{\Gammahat}{\widehat{\Gamma}}
+\newcommand{\Z}{\mathsf{Z}}
+\newcommand{\Mmono}{\mathscr{M}_{\mathrm{mono}}}
+\newcommand{\Wone}{W_1}
+\newtheorem{assumption}[theorem]{Assumption}
+
+\usepackage{lastpage}
+\jmlrheading{XX}{2027}{1-\pageref{LastPage}}{12/26; Revised XX/27}{XX/27}{21-0000}{Stefano Galatolo and Vittorio Lippi}
+
+% Short headings should be running head and authors last names
+
+\ShortHeadings{Autonomous Adaptive Control as an STO}{Stefano Galatolo and Vittorio Lippi}
+\firstpageno{1}
+
+
+
+
+%\externaldocument[][nocite]{siam_supplement}
+
 % ============================================================================
 % --- Semantic & Bibliographic Discovery Metadata ---.
 % ============================================================================
@@ -31,13 +92,9 @@
 
 % --- Layer 1 + 3: PDF internal metadata + XMP fields -----------------------
 \hypersetup{%
-  colorlinks       = true,
-  linkcolor        = blue!55!black,
-  citecolor        = blue!55!black,
-  urlcolor         = blue!55!black,
   % ── Core bibliographic fields ──────────────────────────────────────────────
-  pdftitle    = {Autonomous Neural Adaptive Control as a Self-Consistent
-                 Transfer Operator: A Barycentric State-Parameter Formulation},
+  pdftitle    = {Autonomous  Neural Adaptive Control as a Self-Consistent
+                 Transfer Operator},
   pdfauthor   = {Stefano Galatolo, Vittorio Lippi},
   pdfsubject  = {%
     A mathematical framework unifying neural adaptive control and transfer
@@ -88,18 +145,17 @@
     Calejo},
   pdfcreator  = {pdfLaTeX},
   pdfproducer = {pdfLaTeX},
-  % ── Extended info dictionary ───────────────────────────────────────────────
+   % ── Extended info dictionary ───────────────────────────────────────────────
   pdfinfo     = {%
     ORCID       = {0000-0001-5520-8974},
     Affiliation = {Calejo Hybrid Intelligence AB},
     Cite        = {Galatolo, S., Lippi, V. (2026). Autonomous Neural Adaptive
-                   Control as a Self-Consistent Transfer Operator: A Barycentric
-                   State-Parameter Formulation.},
+                   Control as a Self-Consistent Transfer Operator},
     RelatedWork = {Lippi 2026 ICINCO; Galatolo CMP 2022;
                    Hauswirth et al. 2024; Vernade et al. 2026},
     License     = {CC-BY-4.0},
     CodeRepository = {https://github.com/VittorioFreiburg/sto-adaptive-control},
-    SoftwareDOI = {10.5281/zenodo.24112629}%
+    SoftwareDOI = {10.5281/zenodo.24112628}%
   },
   % ── XMP / Dublin Core fields (via hyperxmp) ────────────────────────────────
   pdfcopyright     = {Copyright 2026 Stefano Galatolo, Vittorio Lippi. CC-BY-4.0.},
@@ -115,9 +171,9 @@
 % These lines are invisible in the PDF but parsed by any system reading .tex
 %
 % @meta:title        Autonomous Neural Adaptive Control as a Self-Consistent Transfer Operator
-% @meta:subtitle     A Barycentric State-Parameter Formulation
+% @meta:subtitle     
 % @meta:author       Stefano Galatolo, Vittorio Lippi
-% @meta:orcid        Galatolo: 0000-0001-9329-8936; Lippi: 0000-0001-5520-8974
+% @meta:orcid        Galatolo: 0000-0003-3934-5412; Lippi: 0000-0001-5520-8974
 % @meta:affiliation  Galatolo: Universita di Pisa, Italy; Lippi: Calejo Hybrid Intelligence AB, Mellansjo, Sweden
 % @meta:email        vittorio.lippi@calejo.ai
 % @meta:year         2026
@@ -125,8 +181,8 @@
 % @meta:language     en
 % @meta:license      CC-BY-4.0
 % @meta:code         https://github.com/VittorioFreiburg/sto-adaptive-control
-% @meta:software_doi 10.5281/zenodo.24112629
-%
+% @meta:software_doi 10.5281/zenodo.24112628
+
 % @meta:abstract     We study autonomous neural adaptive control when the
 %   controller changes the closed-loop dynamics while data generated by those
 %   same dynamics drive the subsequent parameter update. We represent this
@@ -170,86 +226,114 @@
 %
 % ============================================================================
 
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\newtheorem{assumption}[theorem]{Assumption}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
 
-\newcommand{\SM}{\mathrm{SM}}
-\newcommand{\Prob}{\mathcal{P}}
-\newcommand{\ProbThetaOne}{\mathcal{P}_{\Theta}^{1}}
-\newcommand{\STO}{\mathcal{L}}
-\newcommand{\Lin}{L}
-\newcommand{\Id}{\mathrm{Id}}
-\newcommand{\dd}{\,\mathrm{d}}
-\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
-\newcommand{\R}{\mathbb{R}}
-%\newcommand{\ThetaSet}{\boldsymbol{\Theta}}
-\newcommand{\ThetaSet}{\Theta}
-\newcommand{\Gammahat}{\widehat{\Gamma}}
-\newcommand{\Z}{\mathsf{Z}}
-\newcommand{\Mmono}{\mathscr{M}_{\mathrm{mono}}}
-\newcommand{\Wone}{W_1}
 
-\title{Autonomous Neural Adaptive Control as a Self-Consistent Transfer Operator}
-\author{Stefano Galatolo \and Vittorio Lippi}
-\date{\today}
+
 
 \begin{document}
+
+
+
+%\headers{Autonomous Adaptive Control as an STO}{Stefano Galatolo and Vittorio Lippi}
+\title{Autonomous Adaptive Control as a Self-Consistent Transfer Operator}
+
+\author{\name Stefano Galatolo \email stefano.galatolo@unipi.it \\
+       \addr Dipartimento di Matematica\\
+       Universit\`a di Pisa\\
+       Largo Pontecorvo 5, 56127 Pisa, Italy
+       \AND
+       \name Vittorio Lippi \email vittorio.lippi@calejo.ai \\
+       \addr Calejo Hybrid Intelligence AB\\
+       Mellansj\"o 109, 92592 T\"arnaby, Sweden}
+
+\editor{My editor}
 \maketitle
 
 
 \begin{abstract}
-We study autonomous neural adaptive control when the controller changes the closed-loop dynamics while data generated by those same dynamics drive the subsequent parameter update. The physical state distribution and the controller must therefore be treated as a coupled dynamical system.
+An adaptive controller learns from the states it observes, while its actions influence which states it will observe next. We formulate this feedback as a self-consistent transfer operator, bringing tools developed for the statistical analysis of coupled dynamical systems to bear on a learning problem: when do the controller parameters and the physical state distribution converge together, and how fast?
 
-We represent this feedback by a self-consistent transfer operator on the extended space \(X\times\Theta\), where \(X\) is the physical phase space and \(\Theta\) is the controller parameter space.  We represent the state of the coupled system by a probability measure on this extended space, selecting a single controller through the barycenter of its parameter marginal.
+When each fixed controller induces a unique stationary distribution, adaptive equilibria correspond to zeros of the loss gradient averaged over that distribution. This finite-dimensional self-consistency equation yields existence criteria via Brouwer degree without requiring global convexity. To study stability, we use linear response to compute how a change in the controller alters the stationary distribution and, through it, the averaged gradient. Under differentiability and spectral-gap assumptions, the resulting Jacobian yields a criterion for local exponential convergence at small positive learning rates. The slow relaxation time scales inversely with the learning rate.
 
-Assuming that each frozen controller admits a unique invariant physical distribution \(\mu_\theta\), we characterize adaptive equilibria as the pairs \((\mu_\theta,\theta)\) at which the mean learning update vanishes. This reduces the stationary problem to a finite-dimensional equation. We establish existence by Brouwer degree under continuity and suitable boundary conditions, without requiring global convexity of the learning problem, and reduce uniqueness to uniqueness of the corresponding zero.
-
-Under suitable differentiability assumptions, a spectral gap for the frozen physical transfer operator, and positivity of the real parts of the eigenvalues of the effective learning Jacobian, we prove local exponential stability for sufficiently small positive learning rates. Thus both the physical statistics and the controller converge to a stationary pair from nearby initial states. Linear response identifies the effective Jacobian, including the contribution arising from controller-induced changes in the stationary physical distribution, and connects the reduced equilibrium equation with the slow adaptive dynamics. We also show that the slow relaxation time scales inversely with the learning rate.
-
-A reflected noisy Duffing-type system with a neural residual compensator provides a concrete application with explicit sufficient conditions for existence, uniqueness, and local stability. Numerical experiments illustrate the coupled statistical and learning dynamics and the role of time-scale separation.
+We verify the assumptions rigorously for a noisy Duffing-type system with an adaptive neural readout. Numerical experiments show that treating the state distribution as fixed can substantially underestimate the rate of parameter convergence.
 \end{abstract}
 
-\textbf{Keywords:} Self-consistent transfer operators, Adaptive control, Linear response, Action error, Coupled dynamical systems \\
-\textbf{Mathematics Subject Classification (2020):} 37A30 $\cdot$ 37H05 $\cdot$ 93C40 $\cdot$ 68T07
 
-\tableofcontents
+
+\begin{keywords}
+Self-consistent transfer operators, Adaptive control, Linear response, Action error, Coupled dynamical systems
+\end{keywords}
+
+%\begin{MSCcodes}
+%37C30, 93C40, 37A30, 68T07
+%\end{MSCcodes}
 
 \section{Introduction}
+\begin{comment}
+1) 
+An adaptive controller learns from the states it observes, while its actions influence which states it will observe next. To study how this feedback affects learning, we use tools from the statistical theory of coupled dynamical systems. 
 
+We model the joint evolution of the physical state distribution and the controller parameters via a self-consistent transfer operator mapping the current system's state distribution and controller's parameters  to the next ones. This allows us to apply classical and recent operator techniques to analyze the stability of adaptive equilibria and convergence of the learning dynamics.
 
-Learning-based control, including reinforcement learning and neural adaptive control, is becoming an increasingly important approach to influencing the behavior of complex dynamical systems, with applications ranging from robotic locomotion and manipulation to flow and fluids control \cite{TangEtAl2025}, \cite{BruntonEtAl2020}. By learning from interactions with the controlled system, these methods offer ways to design feedback policies when accurate models are unavailable or difficult to obtain \cite{Recht2019} \cite{Annaswamy2023}. Their growing use motivates fundamental mathematical questions about the dynamics generated when learning and physical evolution remain coupled.
+When each fixed controller induces a unique invariant distribution in the physical state space, adaptive equilibria correspond to zeros of the learning update averaged over that distribution, and we establish existence criteria via Brouwer degree. Under differentiability and spectral-gap assumptions, linear response describes how the invariant distribution shifts to first order with the parameters. Using this response to compute the Jacobian of the averaged update, we obtain a criterion for local exponential convergence at small positive learning rates, with slow relaxation scaling inversely with the learning rate.
+
+We verify the hypotheses rigorously for a noisy Duffing-type system with an adaptive neural readout, and numerical experiments show that ignoring the distribution's response can substantially underestimate parameter convergence rates.
+2) In autonomous  adaptive control, the controller modifies
+the physical system's dynamics, while the resulting data drive the
+controller's own learning dynamics. We formulate this feedback
+between the evolving physical state distribution and controller
+parameters through a self-consistent transfer operator.
+
+Assuming that the physical dynamics under each fixed controller
+admits a unique invariant distribution, we characterize adaptive
+equilibria through a finite-dimensional self-consistency equation
+for the stationary mean learning update. We establish existence
+using Brouwer degree, without requiring global convexity of the
+loss, and reduce uniqueness to uniqueness of a zero of this
+equation.
+
+Under suitable differentiability and spectral-gap assumptions,
+we derive a finite-dimensional criterion for local exponential
+convergence of both the physical distribution and controller
+parameters at sufficiently small positive learning rates.
+The criterion involves the Jacobian of the reduced equation,
+computed using linear response to account for controller-induced
+changes in the invariant distribution. The asymptotic slow
+relaxation time scales inversely with the learning rate.
+
+We rigorously verify the assumptions and apply the theory to a noisy Duffing-type system with a neural residual compensator, providing a nontrivial example of adaptive control with provable existence, uniqueness, and local stability of an adaptive equilibrium. Numerical experiments illustrate statistical feedback and the role of time-scale separation.
+\end{comment}
+
+Learning-based control, including reinforcement learning and neural adaptive control, is becoming an increasingly important approach to control the behavior of  dynamical systems, with applications ranging from robotic locomotion and manipulation to flow and fluids control (\cite{TangEtAl2025,BruntonEtAl2020}). By learning from interactions with the controlled system, these methods offer ways to design feedback policies when accurate models are unavailable or difficult to obtain (\cite{Recht2019,Annaswamy2023}). Their growing use motivates fundamental mathematical questions about the dynamics generated when learning and physical evolution remain coupled.
 
 In this setting, adaptation modifies the dynamics that produces the data, while the resulting statistical behavior drives subsequent adaptation.
-Online adaptation therefore closes a feedback loop,
+Online adaptation therefore closes a feedback loop:
 \[
-  \text{controller parameters}
-  \longrightarrow
-  \text{state distribution}
-  \longrightarrow
-  \text{learning update}
-  \longrightarrow
-  \text{controller parameters}.
+\begin{tikzpicture}[
+  baseline=(current bounding box.center),
+  node distance=0.8cm,
+  every node/.style={inner xsep=3pt, inner ysep=2pt, text height=1.5ex, text depth=0.35ex},
+  arr/.style={-{Stealth[length=2mm,width=1.4mm]}, semithick}
+]
+  \node (p) {controller parameters};
+  \node[right=of p] (d) {state distribution};
+  \node[right=of d] (u) {learning update};
+  \draw[arr] (p) -- (d);
+  \draw[arr] (d) -- (u);
+  \draw[arr] ([yshift=-1pt]u.south) -- ++(0,-0.24) -| ([yshift=-1pt]p.south);
+\end{tikzpicture}
 \]
 
-Understanding this feedback requires a theory of the joint evolution of physical statistics and controller parameters: whether stationary configurations exist, under what conditions they are stable, and how the time scales of physical relaxation and learning determine convergence. These questions place continuously adapting control systems within the broader study of nonlinear dynamics and its statistical properties.
+Understanding this feedback requires a theory of the joint evolution of physical statistics and controller parameters: whether stationary, equilibrium configurations exist, under what conditions they are stable, and how the time scales of physical relaxation and learning determine convergence. These questions place continuously adapting control systems within the broader study of nonlinear dynamics and its statistical properties.
 
 
 An important tool in this context is linear response theory,
-which describes how statistical averages change to first order
-under small perturbations of the dynamics.
-For stationary systems, this amounts to differentiating the
-invariant measure; see \cite{Baladi2014} for a survey in
+which describes how the statistical state of the system changes to first order
+under small perturbations of the dynamics; see \cite{Baladi2014} for a survey in
 deterministic dynamics and
 \cite{HairerMajda2010,GalatoloGiulietti2019,GalatoloLucarini2026}
 for stochastic systems.
-Here, we use the response of the invariant distribution associated
+Here, we use the response of the stationary distribution associated
 with a fixed controller to quantify how changes in its parameters
 affect physical statistics and adaptive stability.
 
@@ -265,65 +349,74 @@ In this description, an adaptive equilibrium consists of
 a controller and an invariant state distribution for which
 this averaged  loss gradient vanishes.
 
-When each fixed controller admits a unique invariant distribution,
+When each fixed controller admits a unique stationary or invariant distribution, in a suitable space,
 the equilibrium condition becomes a finite-dimensional equation:
 the loss gradient, averaged over the invariant distribution
 generated by that controller, must vanish.
 This is a self-consistency equation for the controller parameters,
 analogous to those used in the theory of self-consistent transfer
-operators.
+operators (see Section \ref{RLN}).
 Under suitable assumptions, this reduction allows us to establish
 existence and uniqueness of adaptive equilibria and, through linear
 response, to give explicit conditions for their local exponential
 stability and convergence from nearby initial states.
 
 
+
+
+
 We focus on controllers parameterized by neural networks. Neural networks have long been used as flexible models and
 controllers for nonlinear systems
-\cite{NarendraParthasarathy1990,hunt1992neural,
+\citep{NarendraParthasarathy1990,hunt1992neural,
 sjoberg1995nonlinear,levine2016end}.
-Precisely because of the feedback between control, physical
+A neural controller can change how often the physical system visits
+different regions of state space and may therefore perform differently
+after deployment than its training results suggest.
+\citet{LippiActionError} calls this mismatch \emph{Action Error}.
+We study how the resulting change in the state distribution affects
+subsequent learning updates.
+Related difficulties arise, for instance, in human-inspired posture
+control, where sensory feedback couples the observed states and
+control inputs, complicating the offline identification of predictors
+\citep{lippi2018prediction}. In lower-limb exoskeleton control,
+transitions between gait phases can make a fixed model inadequate
+for smooth, transparent tracking, motivating online adaptation
+\citep{lippi2021icinco}.
+
+\begin{comment}
+Because of the feedback between control, physical
 dynamics, and state statistics, a neural controller may
 perform differently from what its training performance
 would suggest once it is deployed to control the physical
 system using observations of that system's state.
+\citet{LippiActionError} refers to this deployment-induced
+mismatch as \emph{Action Error}. Here we focus on its
+distributional aspect: the states visited under the deployed
+controller may have a different distribution from those
+represented in the training data.
+ In human-inspired posture control, sensory feedback inevitably correlates the system's state with controlled inputs,  complicating the offline identification of learned predictors and necessitating online adaptation \cite{lippi2018prediction}. Similarly, in the control of lower-limb exoskeletons, static offline models struggle with phase transitions, requiring continuous neural learning to maintain smooth, transparent tracking \cite{lippi2021icinco}. 
 
-
-%Neural networks have long been used as flexible models and controllers for
-%nonlinear systems \cite{NarendraParthasarathy1990, hunt1992neural, sjoberg1995nonlinear, levine2016end}. 
-%{\color{blue}<--arricchire citazioni qui.} {\color{black} Added classic references for NN in nonlinear control.}
-%Their deployment inside a
-%feedback loop, however, produces a difficulty that is absent from ordinary supervised learning: changing the controller changes the trajectory of the
-%plant and therefore changes the distribution of the future data on which the
-%controller is evaluated and updated.  The state distribution available during
-%offline training is consequently not, in general, the distribution generated
-%after deployment.
-
-
-
-%This mechanism is central to the analysis of \cite{LippiActionError}, which
-%distinguishes the bias already introduced by closed-loop data collection, the
-%deployment-induced \emph{Action Error}, and the subsequent \emph{Tracking
-%Error} associated with the continuing displacement of relevant optimal
-%parameters.  Even if the initial identification bias were absent, deploying a
-%controller changes the closed-loop dynamics and hence the state distribution.
-
-This deployment-induced mismatch, or \emph{Action Error}, is a critical bottleneck for dynamic physical systems. In human-inspired posture control, sensory feedback inevitably correlates the system's state with controlled inputs,  complicating the offline identification of learned predictors and necessitating online adaptation \cite{lippi2018prediction}. Similarly, in the control of lower-limb exoskeletons, static offline models struggle with phase transitions, requiring continuous neural learning to maintain smooth, transparent tracking \cite{lippi2021icinco}. 
-To formalize these sequential failure modes, \cite{LippiActionError} introduces a three-part taxonomy: the initial \emph{Closed-Loop Identification Bias} caused by unmeasured process noise, the deployment-induced \emph{Action Error} which shifts the physical state distribution, and the continuous \emph{Tracking Error} encountered during online adaptation. 
+Following \citet{LippiActionError}, we focus on the distributional
+aspect of Action Error: once deployed, a controller may visit some
+regions of state space more often, and others less often, than
+the training data would suggest.
+\end{comment}
+The same feedback between learned decisions and future data
+also arises in performative prediction \citep{PerdomoEtAl2020}
+and imitation learning \citep{RossGordonBagnell2011}; we return to these approaches and compare them with our results in Section~\ref{RLN}.
+\begin{comment}To formalize these sequential failure modes, \cite{LippiActionError} introduces a three-part taxonomy: the initial \emph{Closed-Loop Identification Bias} caused by unmeasured process noise, the deployment-induced \emph{Action Error} which shifts the physical state distribution, and the continuous \emph{Tracking Error} encountered during online adaptation. 
 The present self-consistent transfer operator framework
 provides a mathematical description of this interaction
 and conditions under which the physical distribution and
 the learning parameters converge jointly to an adaptive
 equilibrium.
 %The present self-consistent transfer operator (STO) framework specifically formalizes and resolves the Action Error and Tracking Error phases by treating the physical state distribution and the learning algorithm as a single coupled autonomous dynamical system.
-
-
 Online adaptation may also face an identifiability problem:
 successful regulation can reduce the excitation needed
 to distinguish different controller parameters
 \cite{LippiActionError,Annaswamy2023}.
 Here we focus on the coupled stationarity problem underlying the  Action Error.
-
+\end{comment}
 
 
 %Attempting to minimize these errors online presents a fundamental tension known as the \emph{Identifiability Trap} \cite{LippiActionError}. As historically recognized in adaptive control \cite{Annaswamy2023}, stabilizing the physical equilibrium minimizes operational cost but starves the neural network of the dynamic variance, or persistent excitation, required to learn the underlying system dynamics. Furthermore, unmitigated distributional shifts can drive agents into unsafe, out-of-distribution (OOD) state spaces, prompting the modern need for strict control-theoretic constraints, such as Lyapunov density models, to bound exploration \cite{sinha2023systemlevelviewoutofdistributiondata, kang2022lyapunovdensitymodelsconstraining}. 
@@ -342,26 +435,27 @@ Here we focus on the coupled stationarity problem underlying the  Action Error.
 
 
 
-Related feedback mechanisms between learning and data distributions
-arise in several settings. In imitation learning, the learned policy
-determines the states encountered during deployment
-\cite{RossGordonBagnell2011}. In performative prediction, a stable
-model is optimal for the distribution it induces
-\cite{PerdomoEtAl2020}, with stateful extensions retaining dependence
-on the current distribution \cite{BrownHodKalemaj2022}.
-Stochastic approximation with parameter-dependent Markovian data
-also accounts for evolving sampling statistics
-\cite{KondaTsitsiklis2003,LiWai2022,LiuLiWai2024},
-while performative reinforcement learning allows policies to modify
-the environment's transition and reward mechanisms
-\cite{MandalEtAl2023}.
-Feedback-based optimization similarly treats the optimizer and
-physical process as a coupled dynamical system
-\cite{HauswirthEtAl2024}.
-These approaches draw on a range of mathematical tools, including
-online learning and regret bounds, contraction arguments,
-stochastic approximation, and Lyapunov stability theory.
+%Related feedback mechanisms between learning and data distributions
+%arise in several settings. In imitation learning, the learned policy
+%determines the states encountered during deployment
+%\cite{RossGordonBagnell2011}. In performative prediction, a stable
+%model is optimal for the distribution it induces
+%\cite{PerdomoEtAl2020}, with stateful extensions retaining dependence
+%on the current distribution \cite{BrownHodKalemaj2022}.
+%Stochastic approximation with parameter-dependent Markovian data
+%also accounts for evolving sampling statistics
+%\cite{KondaTsitsiklis2003,LiWai2022,LiuLiWai2024},
+%while performative reinforcement learning allows policies to modify
+%the environment's transition and reward mechanisms
+%\cite{MandalEtAl2023}.
+%Feedback-based optimization similarly treats the optimizer and
+%physical process as a coupled dynamical system
+%\cite{HauswirthEtAl2024}.
+%These approaches draw on a range of mathematical tools, including
+%online learning and regret bounds, contraction arguments,
+%stochastic approximation, and Lyapunov stability theory.
 
+\begin{comment}
 Our approach uses the physical transfer operators to derive
 properties of the distributional response from the underlying
 dynamics. This makes topological and spectral tools available:
@@ -373,116 +467,106 @@ physical distribution and the controller parameters, under
 regularity and mixing assumptions on the physical dynamics.
 
 We now introduce informally the mathematical formulation of the adaptive
-control systems considered in this paper.
-Let $\mu_n\in\Prob(X)$ denote the physical state distribution
+control systems considered in this paper .
+\end{comment}
+
+In adaptive control, the current controller determines how the
+physical system moves between states, while the current state
+distribution reflects the sequence of controllers applied so far.
+The learning update therefore uses this evolving distribution,
+which need not coincide with the invariant distribution of the
+current controller. We now write the joint evolution of the state
+distribution and controller parameters explicitly
+(see Section~\ref{2} for details).
+
+ Let $\mu_n\in\Prob(X)$ denote the physical state distribution
 on the state space $X$ at time $n$, and let
 $\theta_n\in\ThetaSet\subset\R^p$ denote the controller parameters.
-For each $\theta$, a Markov transfer operator $P_\theta$
+For each $\theta\in\ThetaSet$, a Markov transfer operator $P_\theta$
 describes the evolution of the physical distribution under
 that controller.
 
 The controller parameters are updated using
-$G(\mu,\theta)\in\R^p$, the gradient of a loss function with
-respect to $\theta$, averaged over the current physical
+$G(\mu,\theta)\in\R^p$, the gradient with
+respect to $\theta$, of a loss function  averaged over the current physical
 distribution $\mu$; see \eqref{eq:mean-gradient}.
 With learning rate $\delta>0$ and preconditioning matrix
-$\Gammahat$, the coupled autonomous dynamics is
+$\Gammahat$, the resulting coupled  dynamics is given by
 \begin{equation}
   \mu_{n+1}=P_{\theta_n}\mu_n,
   \qquad
   \theta_{n+1}=\theta_n-\delta\Gammahat G(\mu_n,\theta_n).
   \label{eq:intro-pair-dynamics}
 \end{equation}
-Thus the controller determines the evolution of the physical
-distribution, while that distribution determines the averaged
-gradient used to update the controller.
 
-The purpose of this paper is to place \eqref{eq:intro-pair-dynamics} in a
-transfer-operator framework without introducing artificial stationary states
-corresponding to simultaneously deployed ensembles of controllers.  We use the
-extended space
+
+
+Equation \eqref{eq:intro-pair-dynamics} has a direct predictive interpretation:
+$P_{\theta_n}\mu_n$ gives the probabilities of physical states
+at the next step. The controller update at step $n$ averages
+the loss gradient over the current distribution $\mu_n$.
+Thus, if a change in the controller makes a previously rare
+operating condition more frequent, gradients from that condition
+receive greater weight in subsequent updates. During adaptation,
+$\mu_n$ need not be the invariant distribution of the current
+controller.
+
+
+
+
+%Thus the controller determines the evolution of the physical
+%distribution, while that distribution determines the averaged
+%gradient used to update the controller.
+
+
+The model describes an ensemble of physical states governed by a
+single shared controller. To represent this ensemble by a joint
+distribution of states and parameters, we use the
+extended space $\Z=X\times\ThetaSet$ and write $\ProbThetaOne(\Z)$ for the
+ambient probabilities having finite first moment in the parameter coordinate;
+the formal definition is given in Section~\ref{2}. We embed a physical
+distribution--controller pair in $\ProbThetaOne(\Z)$ as
+$\iota(\mu,\theta)=\mu\otimes\delta_\theta$. We call measures of the form
+$\mu\otimes\delta_\theta$ {\em monokinetic} and denote their collection by
+$\Mmono$.
+
+For an arbitrary joint distribution $\rho\in\ProbThetaOne(\Z)$, we extract its
+physical marginal $\mu_\rho$ alongside a single effective controller from its
+parameter marginal. A natural and convenient choice for this controller is the
+barycenter, defining the single-controller reduction:
 \[
-  \Z=X\times\ThetaSet
-\]
-and write \(\ProbThetaOne(\Z)\) for the ambient probabilities having finite
-first moment in the parameter coordinate; the formal definition is given in
-Section~2.  We embed a physical distribution--controller pair  in \(\ProbThetaOne(\Z)\) as
-\[
-  \iota(\mu,\theta)=\mu\otimes\delta_\theta.
-\]
-
-
-We call measures of the form $\mu\otimes\delta_\theta$
-{\em monokinetic} and denote their collection by $\Mmono$.
-
-
-For an arbitrary joint distribution \(\rho\in\ProbThetaOne(\Z)\), we extract its physical marginal \(\mu_\rho\) alongside a single effective controller from its parameter marginal. A natural and convenient choice for this controller is the barycenter
-\[
-  \bar\theta_\rho
-  =\int_{\Z}\vartheta\,\dd\rho(x,\vartheta)
-\]
-which defines the single-controller reduction
-\[
+  \bar\theta_\rho =\int_{\Z}\vartheta\,\dd\rho(x,\vartheta),
+  \qquad
   \mathcal R(\rho)=(\mu_\rho,\bar\theta_\rho).
 \]
-%{\color{blue} riscrivere-prima e dopo} {\color{black} Rewritten to improve logical flow.}
-
 
 With these notations we can define the joint evolution of the statistical state and the control parameters by the following operator
-  
 \begin{equation}
   \boxed{
   \STO_\delta
   =\iota\circ\Phi_\delta\circ\mathcal R,}
-  \label{eq:intro-factorization}
-\end{equation}
-where
-\[
+  \qquad
   \Phi_\delta(\mu,\theta)
   =\bigl(P_\theta\mu,
          \theta-\delta\Gammahat G(\mu,\theta)\bigr).
-\]
+  \label{eq:intro-factorization}
+\end{equation}
 
-
-  This is a nonlinear Markov operator and has the standard
-self-consistent transfer operator form
-\[
-  \STO_\delta(\rho)=\Lin_{\delta,\rho}\rho.
-\]
-Here the current statistical state $\rho$ selects a linear
-Markov operator $\Lin_{\delta,\rho}$, which is then applied
-to $\rho$ itself.
-Thus, each selected operator is linear, while the dependence
-of its selection on the evolving distribution makes the
-resulting dynamics nonlinear.
-\footnote{For fixed $\rho$, define
-\[
-  \Lin_{\delta,\rho}\nu
-  :=
-  \bigl(P_{\bar\theta_\rho}(\pi_X)_\#\nu\bigr)
-  \otimes
-  \delta_{\bar\theta_\rho
-  -\delta\widehat\Gamma G(\mu_\rho,\bar\theta_\rho)}.
-\]
-Both the physical transfer operator and the updated controller
-parameter are fixed by $\rho$. Thus this expression is linear
-in $\nu$, preserves positivity and total mass, and satisfies
-$\STO_\delta(\rho)=\Lin_{\delta,\rho}\rho$.
-See Section~\ref{2.3} for the corresponding Markov kernel construction.}
-See \cite{GalatoloCMP} for a general introduction to this
-approach.
-  
- In particular,
-\[
-  \STO_\delta\bigl(\ProbThetaOne(\Z)\bigr)
-  \subseteq\Mmono,
-\]
-so every invariant probability measure is automatically monokinetic. 
+This is a nonlinear Markov operator and has the standard self-consistent
+transfer operator form $\STO_\delta(\rho)=\Lin_{\delta,\rho}\rho$. Here the
+current statistical state $\rho$ selects a linear Markov operator
+$\Lin_{\delta,\rho}$, which is then applied to $\rho$ itself. Thus, each
+selected operator is linear, while the dependence of its selection on the
+evolving distribution makes the resulting dynamics nonlinear.\footnote{For fixed
+$\rho$, define $\Lin_{\delta,\rho}\nu := \bigl(P_{\bar\theta_\rho}(\pi_X)_\#\nu\bigr) \otimes \delta_{\bar\theta_\rho - \delta\widehat\Gamma G(\mu_\rho,\bar\theta_\rho)}$.
+Both the physical transfer operator and the updated controller parameter are fixed by $\rho$. Thus this expression is linear in $\nu$, preserves positivity and total mass, and satisfies $\STO_\delta(\rho)=\Lin_{\delta,\rho}\rho$. See Section~\ref{2.3} for the corresponding Markov kernel construction.}
+(See \cite{GalatoloCMP} for a general introduction to this approach.) In
+particular, $\STO_\delta\bigl(\ProbThetaOne(\Z)\bigr)\subseteq\Mmono$, so every
+invariant probability measure for this operator is automatically monokinetic.
 
 
 For a positive learning rate and an injective preconditioning
 matrix $\widehat\Gamma$, adaptive equilibria are characterized by
-
 \begin{equation}
  P_{\theta_*}\mu_*=\mu_* ,
   \qquad
@@ -492,24 +576,18 @@ matrix $\widehat\Gamma$, adaptive equilibria are characterized by
 
 
 
-\paragraph{Main contributions.}
-Our main contribution is to formulate the coupled evolution
-of physical statistics and controller parameters within
-the theory of self-consistent transfer operators, making
-its operator, spectral, and linear-response methods
-available for the analysis of adaptive equilibria.
-
-When each frozen controller has a unique invariant physical
-distribution, the stationary problem reduces to an equation
-in the finitely many controller parameters. This reduction
-allows us to apply topological degree and finite-dimensional
-uniqueness criteria. Under suitable regularity and mixing
-assumptions, linear response also identifies the derivative
-of the reduced field with the matrix governing slow adaptive
-stability. The framework thus leads to explicit sufficient
-conditions for existence, uniqueness, and local attraction,
-which we verify in a simple but nontrivial stochastic
-control model. The main results are as follows.
+%\paragraph{Main contributions.}
+%Having formulated the coupled dynamics in the framework of STO we can the apply several powerful tools to investigate the convergence to equilibrium states for this dynamics and their stability.
+%In particular, operator, spectral, and linear-response methods
+%will be available for the analysis of adaptive equilibria.
+%This allow a deep study of these questions.
+%In this work the main results we establish %are:
+\paragraph{Main contributions}
+The Self Consistent Transfer Operator formulation allows us to apply topological, spectral,
+and linear-response methods to study the existence and uniqueness
+of adaptive equilibria and the convergence of nearby states
+toward them.
+Our main results are as follows.
 
 \begin{enumerate}[label=(\roman*)]
 
@@ -517,7 +595,7 @@ control model. The main results are as follows.
   For positive learning rate and injective $\Gammahat$,
   suppose that each fixed controller $\theta$ admits a unique
   invariant physical distribution $\mu_\theta$ in a prescribed
-  Banach space of measures $B_s(X)$
+  Banach space of admissible measures $B_s(X)$
   (Section~\ref{4}).
   Adaptive equilibria in this class then correspond bijectively
   to solutions of
@@ -581,6 +659,7 @@ control model. The main results are as follows.
 
 \end{enumerate}
 
+\begin{comment}
 The theoretical results concern autonomous dynamics driven by
 gradients averaged over the current physical distribution.
 Finite-sample updates, additional learning variables,
@@ -589,52 +668,54 @@ require further analysis or extensions of the model.
 The barycentric selector is a modeling choice; substantial
 parameter symmetries may motivate a formulation on a policy
 or quotient space.
+\end{comment}
 
-
-
-\paragraph{Relation with the literature and novelty.}
-The STO formulation places autonomous adaptive control within the well-developed theory  of the  statistical properties of nonlinear dynamical systems.  The extended operator represents a physical ensemble coupled to a single shared controller: its one-step collapse onto monokinetic measures preserves exactly the measure-parameter dynamics. The existence and pair-space stability arguments can therefore be formulated directly for that dynamics. The contribution lies in connecting this formulation to stationary self-consistency, topological degree, and linear response,
-and in obtaining verifiable criteria linking adaptive equilibria to
-their local attraction. 
+\subsection{Relation with the literature and novelty}\label{RLN}
+Our contribution connects autonomous adaptive control with the statistical theory of nonlinear dynamical systems
+through an STO formulation.
+This connection yields verifiable criteria for the existence,
+uniqueness, and local stability of adaptive equilibria.
 
 The reduction of stationary self-consistency to a
 finite-dimensional equation has precedents in the study
-of mean-field coupled systems.
-\cite{APK} study collective behavior
+of mean-field coupled systems. The work
+\cite{APK} studies collective behavior
 through a self-consistent nonlinear Frobenius-Perron equation.
 A particularly explicit stationary reduction appears in \cite{BKZ}, where a scalar
 self-consistency equation selects invariant densities and
 enters the analysis of stability and bistability.
- \cite{GNT} use a finite-dimensional
-reduction for validated numerical computation and
-computer-assisted proofs of stationary measures in
-mean-field coupled systems.
-Here, the reduced variable is the controller parameter,
-and the consistency condition expresses stationarity of
-its learning rule under the physical distribution generated
-by that controller.
+Related reductions also appear in
+\citet{Selley2021Multiple},  characterizing stationary
+absolutely continuous measures of self-consistent $\beta$-maps
+through a scalar fixed-point equation.
+ \cite{BL} exploit the dependence of the coupling on a scalar observable, reduced equations and
+linear-response formulas to reduce invertibility conditions
+to scalar criteria, thereby developing a bifurcation theory
+for stationary measures in this setting.
 
+In \cite{GNT}, finite-dimensional reduction is combined with
+validated numerics to obtain computer-assisted proofs of
+stationary measures in mean-field coupled systems.
+A close connection with our approach is the use of linear
+response to determine the derivatives of reduced self-consistency
+equations.
+Here these equations take a different form, reflecting the
+adaptive coupling designed to decrease a loss function.
 
 Our stability analysis builds on the operator and spectral viewpoint
 developed in
 \cite{GalatoloCMP,CastorriniGalatoloTanziJNS,BL}.
-For general STOs, differentiability may require distinct strong and
-weak spaces, complicating the use of the differential to study
-stability. Cone-contraction methods provide another approach, including
-in some strong-coupling regimes
-\cite{CastorriniGalatoloTanziCones2026}.
 
-In our setting, the finite-dimensional controller parameter provides
-a natural coordinate for the reduced stationary problem.
-Under differentiability of the measure-parameter dynamics and a
-spectral gap for the frozen physical operator, linear response turns
-the derivative of this reduced equation into a computable criterion
-for local stability at sufficiently small positive learning rates.
-This allows us to study adaptive stability without differentiating
-the ambient STO directly, while retaining the transient evolution
-of the physical distribution.
-
-
+In our setting, linear response gives an explicit formula for
+the Jacobian of the finite-dimensional reduced field. At an
+equilibrium parameter $\theta_*$, the eigenvalues of
+$\widehat{\Gamma} D\overline{G}(\theta_*)$ determine the
+first-order displacement of the slow multipliers as the
+learning rate increases from zero.
+This avoids the difficulties associated with differentiating
+the ambient STO on infinite-dimensional spaces and makes the
+resulting stability criterion more accessible to analysis
+and computation.
 
 %Our stability analysis builds on the operator 
 %viewpoint developed for self-consistent transfer operators
@@ -658,23 +739,47 @@ of the physical distribution.
 %finite-dimensional criterion for their local stability;
 %see Proposition~\ref{prop:effective-jacobian-identification}.
 
-As discussed above, the problem considered here shares
-with performative learning and feedback-based optimization
-a feedback mechanism through which learning influences
-the system generating its data.
-These connections deserve further investigation.
-Our formulation places this adaptive-control problem
-within the developed theory of statistical properties
-of dynamical systems, making its tools available for
-the analysis of the coupled evolution.
-In particular, transfer operators describe the physical
-statistics, while linear response quantifies how changes
-in the controller affect the stationary distribution
-and thereby contribute to adaptive stability.
+%As discussed above, the problem considered here shares
+%with performative learning and feedback-based optimization
+%a feedback mechanism through which learning influences
+%the system generating its data.
+%These connections deserve further investigation.
+%Our formulation places this adaptive-control problem
+%within the developed theory of statistical properties
+%of dynamical systems, making its tools available for
+%the analysis of the coupled evolution.
+%In particular, transfer operators describe the physical
+%statistics, while linear response quantifies how changes
+%in the controller affect the stationary distribution
+%and thereby contribute to adaptive stability.
 
 
+\paragraph{Performative prediction and evolving distributions.}
+\cite{PerdomoEtAl2020} describe the effect of deploying $\theta$ by a distribution map $\mathcal D(\theta)$. A performatively stable parameter minimizes the loss when the distribution is held fixed at the law it induces. In the present setting, the corresponding stationary distribution map is $\theta\mapsto\mu_\theta$. If the loss averaged at a fixed law is convex in the parameter on an unconstrained domain, a zero of $G(\mu_\theta,\theta)$ is a minimizer for that law. For general losses our adaptive equilibrium imposes the first-order condition only. The closest analogue of our parameter update is repeated gradient descent \citep[Section~3.3]{PerdomoEtAl2020}, which averages the loss gradient over the distribution induced by the current parameter.
+Our controller likewise takes a gradient step, but averages over
+the current physical distribution $\mu_n$. This distribution evolves
+according to $\mu_{n+1}=P_{\theta_n}\mu_n$ and need not coincide
+with the invariant distribution $\mu_{\theta_n}$ of the current
+controller.
 
-{\noindent \bf Plan of the paper.}
+
+ \citet[Example~3 and Definition~3]{BrownHodKalemaj2022} retain the current law as a state variable. Their framework explicitly includes transitions by a parameter-dependent stochastic matrix, the finite-state counterpart of $\mu\mapsto P_\theta\mu$. Their repeated risk minimization couples one such distribution step with a full minimization of the loss under the updated law. In our dynamics the controller instead takes one preconditioned gradient step using the current law. These rules can have the same fixed points and different local stability. The distinction matters because a full retraining step and a small gradient step react differently to the same change in the physical statistics.
+
+\paragraph{Stationary sensitivity and its role in the update.}
+ \citet[Section~3]{Izzo2022Gradual} differentiate the long-run fixed point of a finite-dimensional distribution model. Their formula, $(I-D_m F_\theta)^{-1}D_\theta F_\theta$ for an update $m\mapsto F_\theta(m)$, is the fixed-point sensitivity counterpart of our invariant-measure response,
+\[
+D_\theta\mu_\theta[v]
+  = (I-P_\theta)^{-1}\bigl((D_\theta P_\theta[v])\mu_\theta\bigr),
+\]
+where the inverse is taken on zero-mass perturbations. They estimate this sensitivity to include the effect of the induced law in the gradient of the long-run risk. They also test an uncorrected gradient step as a baseline, evaluated after the population has reacted to the deployed model.  \cite{LiuLiWai2024} pursue the total performative risk using a derivative-free method with Markovian observations.  \citet[Sections~2--3]{He2026Distribution} use the steady-state sensitivity of a physical model to account for how the decision shapes the distribution in an online optimization algorithm.
+
+In our update the loss is differentiated at a fixed current law. The response of $\mu_\theta$ enters when differentiating the reduced field $\theta\mapsto G(\mu_\theta,\theta)$, not as an additional term in the update itself. This distinction separates the stability of an adaptive equilibrium from the minimization of $\theta\mapsto\int\ell(x,\theta)\,d\mu_\theta(x)$. The Jacobian of the reduced field captures the indirect effect of changing the controller through the physical statistics, and its preconditioned spectrum governs the slow modes of the joint dynamics for small learning rates.
+
+\paragraph{Markovian learning and feedback control.}
+ \citet{LiWai2022} study stochastic approximation driven by a controlled Markov chain. Their Poisson equation for the frozen chain controls the error due to dependent sampling, whereas the resolvent here acts on measure perturbations to obtain the derivative of the invariant law. Their results address stochastic updates from samples; ours analyze the deterministic distributional update. In performative reinforcement learning, the deployed policy can change the environment's rewards and transition dynamics \citep{MandalEtAl2023}.  \cite{Cai2024PerformativeControl} study the analogous feedback for linear control with policy-dependent random dynamics and a finite-horizon cost. Feedback-based optimization also analyzes the interconnection of an optimizer and a physical process \citep{HauswirthEtAl2024}. The contribution of the present framework is to derive local stability and relaxation rates for the coupled law--controller dynamics from the spectral gap and linear response of the frozen physical transfer operators.
+
+
+\paragraph{Plan of the paper}
 The paper is organized as follows.
 Section \ref{2} constructs the extended self-consistent transfer
 operator and its reduction to the physical distribution--controller
@@ -690,7 +795,6 @@ linearized adaptive dynamics.
 Section \ref{sec:duffing-example} develops the reflected noisy Duffing-type example,
 Section \ref{sec:empirical-validation} presents numerical experiments, and Section \ref{9}
 discusses the conclusions and further directions.
-
 
 \section{Autonomous adaptive control and the extended STO}
 \label{2}
@@ -714,28 +818,17 @@ the state is monokinetic in the parameter coordinate.
 \subsection{Physical dynamics and learning rule}
 
 
-
 Let $X$ be the physical state space, a Polish space equipped with its Borel
 $\sigma$-algebra, and let $\ThetaSet\subset\mathbb R^p$
-be the set of neural-network parameters, we suppose this is nonempty closed convex parameter set.
-  For a fixed
-\(\theta\in\ThetaSet\), let
-\begin{equation}
-  K_\theta(x,\dd y)
-  \label{eq:kernel}
-\end{equation}
-be the Markov transition kernel of the controlled plant.  Its transfer operator
-is
+be a nonempty, closed, convex set of neural-network parameters.
+For a fixed \(\theta\in\ThetaSet\), let \(K_\theta(x,\dd y)\) be the Markov
+transition kernel of the controlled plant. Its transfer operator is
 \begin{equation}
   (P_\theta\mu)(A)
   :=\int_X K_\theta(x,A)\,\dd\mu(x).
   \label{eq:plant-transfer}
 \end{equation}
-In the deterministic case,
-\[
-  x_{n+1}=F_{\theta}(x_n)
-  =F\bigl(x_n,g(x_n,\theta)\bigr),
-\]
+In the deterministic case, \(x_{n+1}=F_{\theta}(x_n)=F\bigl(x_n,g(x_n,\theta)\bigr)\),
 and \(P_\theta=(F_\theta)_\#\).
 Here $g(x,\theta)$ is the control input produced by the
 neural controller, and $F(x,u)$ describes the physical
@@ -756,21 +849,14 @@ distributional or infinite-batch gradient is
 This is the deterministic mean-field counterpart of the single-sample SGD
 update used in the numerical implementation of \cite{LippiActionError}.
 
-We factor the learning-rate matrix as
-\begin{equation}
-  \Gamma=\delta\Gammahat,
-  \qquad \delta\geq0,
-  \label{eq:learning-rate}
-\end{equation}
+We factor the learning-rate matrix as \(\Gamma=\delta\Gammahat\) (\(\delta\geq0\)),
 where \(\delta\) is the scalar learning-rate scale and \(\Gammahat\) is fixed.
 The autonomous measure--parameter dynamics is
 \begin{equation}
   \boxed{
-  \begin{aligned}
-    \mu_{n+1}&=P_{\theta_n}\mu_n,\\
-    \theta_{n+1}&=\theta_n-\delta\Gammahat
-                    G(\mu_n,\theta_n).
-  \end{aligned}}
+  \mu_{n+1}=P_{\theta_n}\mu_n,
+  \qquad
+  \theta_{n+1}=\theta_n-\delta\Gammahat G(\mu_n,\theta_n).}
   \label{eq:coupled-system}
 \end{equation}
 Equation \eqref{eq:coupled-system} is the autonomous version of the two-time-scale mechanism in \cite{LippiActionError}: the physical distribution evolves
@@ -782,23 +868,10 @@ the gradient generated by the current distribution.
 
 We now formalize the coupled dynamics of Equation~\eqref{eq:coupled-system} as a self-consistent transfer operator of the kind introduced above. To achieve this without introducing artificial macroscopic states representing arbitrary ensembles of controllers, we represent the pair dynamics using a special class of monokinetic measures.
 
-Set
-\begin{equation}
-  \Z:=X\times\ThetaSet.
-  \label{eq:extended-space}
-\end{equation}
-A pair \((\mu,\theta)\in\Prob(X)\times\ThetaSet\) is represented by
-\begin{equation}
-  \iota(\mu,\theta)
-  :=\mu\otimes\delta_\theta
-  \in\ProbThetaOne(\Z),
-  \label{eq:embedding}
-\end{equation}
-where \(\ProbThetaOne(\Z)\) is the ambient domain of probability measures defined in Equation~\eqref{eq:ambient-domain} below.
-
-%{\color{blue}[notazione definita subito dopo]} {\color{black} Added a forward reference to where the notation is defined.}
-
-We call
+Set \(\Z:=X\times\ThetaSet\). A pair \((\mu,\theta)\in\Prob(X)\times\ThetaSet\)
+is represented by \(\iota(\mu,\theta):=\mu\otimes\delta_\theta\in\ProbThetaOne(\Z)\),
+where \(\ProbThetaOne(\Z)\) is the ambient domain of probability measures
+defined in Equation~\eqref{eq:ambient-domain} below. We call
 \begin{equation}
   \Mmono
   :=\{\mu\otimes\delta_\theta:
@@ -820,27 +893,20 @@ ambient domain is
        \int_{\Z}\norm{\vartheta}\,\dd\rho(x,\vartheta)<\infty\right\}.
   \label{eq:ambient-domain}
 \end{equation}
-If \(\ThetaSet\) is bounded this is simply \(\Prob(\Z)\).  Denote the two marginals
-of \(\rho\in\ProbThetaOne(\Z)\) by
-\begin{equation}
-  \mu_\rho:=(\pi_X)_\#\rho,
-  \qquad
-  m_\rho:=(\pi_\Theta)_\#\rho.
-  \label{eq:extended-marginals}
-\end{equation}
+If \(\ThetaSet\) is bounded this is simply \(\Prob(\Z)\). Denote the two
+marginals of \(\rho\in\ProbThetaOne(\Z)\) by
+\(\mu_\rho:=(\pi_X)_\#\rho\) and \(m_\rho:=(\pi_\Theta)_\#\rho\).
 Because \(\ThetaSet\) is closed and convex, the barycenter of every measure in
-\eqref{eq:ambient-domain} belongs to \(\ThetaSet\).  Define the barycentric controller
+\eqref{eq:ambient-domain} belongs to \(\ThetaSet\). Define the barycentric
+controller and the associated single-controller reduction map by
 \begin{equation}
   \bar\theta_\rho
   :=\int_{\ThetaSet}\vartheta\,\dd m_\rho(\vartheta)
   =\int_{\Z}\vartheta\,\dd\rho(x,\vartheta)
-  \in\ThetaSet.
-  \label{eq:barycentric-controller}
-\end{equation}
-The associated single-controller reduction map is
-\begin{equation}
+  \in\ThetaSet,
+  \qquad
   \mathcal R(\rho):=(\mu_\rho,\bar\theta_\rho).
-  \label{eq:single-controller-retraction}
+  \label{eq:barycentric-controller}
 \end{equation}
 By construction,
 \begin{equation}
@@ -920,12 +986,8 @@ The kernel \eqref{eq:extended-kernel} induces the frozen linear Markov operator
 
 
 For fixed $\rho$, this operator is linear, preserves positivity
-and total mass, and acts on a probability measure $\nu$ with
+and total mass, and acts on every probability measure $\nu$ with
 physical marginal $\mu_\nu=(\pi_X)_\#\nu$ as
-
-
-If
-\(\mu_\nu=(\pi_X)_\#\nu\), then for every probability measure \(\nu\)
 \begin{equation}
   \boxed{
   \Lin_{\delta,\rho}\nu
@@ -934,12 +996,9 @@ If
   \label{eq:frozen-explicit-action}
 \end{equation}
 
-
-
 Its parameter marginal is the Dirac mass at
 $\theta_{\delta,\rho}^{+}$, so the output has finite first
 parameter moment and belongs to $\ProbThetaOne(\Z)$.
-
 
 The self-consistency condition consists in transporting the same measure that
 determines the frozen operator:
@@ -957,14 +1016,9 @@ Thus \(\STO_\delta\) has the abstract self-consistent form
 \eqref{eq:abstract-sto}, although the ambient extension is deliberately chosen
 to collapse the parameter marginal to a single controller after one step.
 
-Define the pair map
-\begin{equation}
-  \Phi_\delta(\mu,\theta)
-  :=\bigl(P_\theta\mu,
-          \theta-\delta\Gammahat G(\mu,\theta)\bigr).
-  \label{eq:pair-map}
-\end{equation}
-The preceding construction can then be summarized by the factorization
+Defining the pair map
+\(\Phi_\delta(\mu,\theta):=\bigl(P_\theta\mu,\theta-\delta\Gammahat G(\mu,\theta)\bigr)\),
+the preceding construction can be summarized by the factorization
 \begin{equation}
   \boxed{
   \STO_\delta
@@ -990,24 +1044,9 @@ monokinetic.  On \(\Mmono\), the STO reproduces the original adaptive dynamics:
 \end{equation}
 \end{proposition}
 
-%\begin{proof}
-%Equation \eqref{eq:extended-sto} is a product of a probability measure on
-%\(X\) and a Dirac mass in the parameter coordinate, proving
-%\eqref{eq:one-step-monokinetic}.  Hence any fixed point belongs to
-%\(\Mmono\).  If \(\rho=\mu\otimes\delta_\theta\), then
-%\(\mu_\rho=\mu\) and \(\bar\theta_\rho=\theta\), so
-%\eqref{eq:monokinetic-action} follows directly from
-%\eqref{eq:extended-sto}.
-%\end{proof}
-
 Combining \eqref{eq:retraction-identity} and \eqref{eq:sto-factorization}
 gives the exact conjugacy on the monokinetic set,
-\begin{equation}
-  \boxed{
-  \STO_\delta\circ\iota
-  =\iota\circ\Phi_\delta,}
-  \label{eq:conjugacy}
-\end{equation}
+\(\STO_\delta\circ\iota=\iota\circ\Phi_\delta\),
 and, more generally, for every \(n\geq1\),
 \begin{equation}
   \boxed{
@@ -1030,9 +1069,7 @@ controller parameter.
 
 \begin{definition}[Adaptive equilibrium]
 A probability measure \(\rho_*\in\ProbThetaOne(\Z)\) is an adaptive equilibrium if
-\[
-  \STO_\delta(\rho_*)=\rho_*.
-\]
+\(\STO_\delta(\rho_*)=\rho_*\).
 By Proposition~\ref{prop:one-step-monokinetic}, every adaptive equilibrium is
 necessarily of the form
 \(\rho_*=\mu_*\otimes\delta_{\theta_*}\).
@@ -1059,27 +1096,15 @@ probability measures.
 \begin{proof}
 Suppose first that \(\rho_*\) is invariant.  Since
 \(\STO_\delta(\ProbThetaOne(\Z))\subseteq\Mmono\), invariance implies
-\(\rho_*\in\Mmono\), and therefore
-\[
-  \rho_*=\mu_*\otimes\delta_{\theta_*}
-\]
+\(\rho_*\in\Mmono\), and therefore \(\rho_*=\mu_*\otimes\delta_{\theta_*}\)
 for some \((\mu_*,\theta_*)\).  On the monokinetic set the operator agrees
 exactly with the original measure--parameter dynamics, so
 \eqref{eq:monokinetic-action} gives
-\[
-  \STO_\delta(\rho_*)
-  =P_{\theta_*}\mu_*\otimes
-   \delta_{\theta_*-\delta\Gammahat G(\mu_*,\theta_*)}.
-\]
+\(\STO_\delta(\rho_*)=P_{\theta_*}\mu_*\otimes\delta_{\theta_*-\delta\Gammahat G(\mu_*,\theta_*)}\).
 Equality with \(\rho_*\) implies equality of the physical and parameter
-marginals.  Hence
-\[
-  P_{\theta_*}\mu_*=\mu_*,
-  \qquad
-  \delta\Gammahat G(\mu_*,\theta_*)=0.
-\]
+marginals: \(P_{\theta_*}\mu_*=\mu_*\) and \(\delta\Gammahat G(\mu_*,\theta_*)=0\).
 Since \(\delta>0\) and \(\Gammahat\) is injective, the second equality is
- equivalent to \(G(\mu_*,\theta_*)=0\).
+equivalent to \(G(\mu_*,\theta_*)=0\).
 
 Conversely, if \eqref{eq:adaptive-equilibrium} holds, then
 \eqref{eq:monokinetic-action} immediately yields
@@ -1097,25 +1122,16 @@ redundant parameter directions generally preclude global parameter uniqueness.
 \label{cor:zero-rate-fixed-points}
 At \(\delta=0\), a probability measure \(\rho_*\in\ProbThetaOne(\Z)\) is invariant for
 \(\STO_0\) if and only if
-\begin{equation}
-  \rho_*=\mu_*\otimes\delta_{\theta_*},
-  \qquad
-  P_{\theta_*}\mu_*=\mu_*.
-  \label{eq:zero-rate-fixed-points}
-\end{equation}
+\(\rho_*=\mu_*\otimes\delta_{\theta_*}\) and \(P_{\theta_*}\mu_*=\mu_*\).
 Thus the learning condition disappears at zero rate and the controller
 parameter remains a neutral coordinate.
 \end{corollary}
 
 \begin{proof}
-
-For $\rho_*=\mu_*\otimes\delta_{\theta_*}$, the formula \ref{eq:monokinetic-action}
+For $\rho_*=\mu_*\otimes\delta_{\theta_*}$, the formula \eqref{eq:monokinetic-action}
 for the action of the STO on monokinetic measures, evaluated
 at $\delta=0$, gives
-\[
-  \STO_0(\rho_*)
-  =P_{\theta_*}\mu_*\otimes\delta_{\theta_*},
-\]
+\(\STO_0(\rho_*)=P_{\theta_*}\mu_*\otimes\delta_{\theta_*}\),
 which equals \(\rho_*\) exactly when
 \(P_{\theta_*}\mu_*=\mu_*\).
 \end{proof}
@@ -1125,22 +1141,14 @@ which equals \(\rho_*\) exactly when
 
 Let \((\mu_{\mathrm{off}},\theta_{\mathrm{off}})\) denote the distribution and
 controller parameter produced by offline training, and set
-\[
-  \rho_{\mathrm{off}}
-  :=\mu_{\mathrm{off}}\otimes\delta_{\theta_{\mathrm{off}}}.
-\]
+\(\rho_{\mathrm{off}}:=\mu_{\mathrm{off}}\otimes\delta_{\theta_{\mathrm{off}}}\).
 An offline stationarity condition may give
-\begin{equation}
-  G(\mu_{\mathrm{off}},\theta_{\mathrm{off}})=0,
-  \label{eq:offline-learning-stationarity}
-\end{equation}
+\(G(\mu_{\mathrm{off}},\theta_{\mathrm{off}})=0\),
 but this does not imply
 \(P_{\theta_{\mathrm{off}}}\mu_{\mathrm{off}}=\mu_{\mathrm{off}}\).
 
 A natural operator-level diagnostic of the deployment-induced mismatch in
 \cite{LippiActionError} is therefore the physical invariance residual, which we formalize as the \emph{Action Error}:
-%{\color{blue}Can we define  it again as action error?} {\color{black} Explicitly defined the residual as the Action Error.}
-
 \begin{equation}
   \mathfrak R_A
   :=P_{\theta_{\mathrm{off}}}\mu_{\mathrm{off}}
@@ -1194,10 +1202,7 @@ In this section we establish existence and uniqueness results for the equilibriu
 %Proposition~\ref{prop:all-fixed-points}, every invariant probability measure of
 %\(\STO_\delta\) is already represented by a single controller parameter.
 
-Let
-\[
-  B_s(X)\hookrightarrow B_w(X)\subseteq\SM(X)
-\]
+Let \(B_s(X)\hookrightarrow B_w(X)\subseteq\SM(X)\)
 be Banach spaces with continuous embedding and continuous total-mass
 functional, and let
 \(\mathcal U\subseteq\operatorname{int}(\ThetaSet)\) be open.
@@ -1211,11 +1216,7 @@ denoted
 \end{assumption}
 
 Define the reduced learning field
-\begin{equation}
-  \overline G(\theta):=G(\mu_\theta,\theta),
-  \qquad \theta\in\mathcal U.
-  \label{eq:effective-gradient}
-\end{equation}
+\(\overline G(\theta):=G(\mu_\theta,\theta)\) (\(\theta\in\mathcal U\)).
 
  Next statement gives a characterization of the equilibrium states of the system as fixed  points of the dynamics induced by the reduced learning field. We remark that once the field is computed, this is a finite dimensional condition.
 
@@ -1223,40 +1224,23 @@ Define the reduced learning field
 \label{thm:equilibrium-correspondence}
 Assume \(\delta>0\), that \(\Gammahat\) is injective, and
 Assumption~\ref{ass:physical-branch}.  Then
-\begin{equation}
-  \theta\longmapsto\mu_\theta\otimes\delta_\theta
-  \label{eq:equilibrium-correspondence-map}
-\end{equation}
-defines a bijection between
-\[
-  \{\theta\in\mathcal U:\overline G(\theta)=0\}
-\]
+\(\theta\longmapsto\mu_\theta\otimes\delta_\theta\)
+defines a bijection between \(\{\theta\in\mathcal U:\overline G(\theta)=0\}\)
 and the invariant probability measures of \(\STO_\delta\) whose physical marginals belong to \(B_s(X)\) and whose controller
 parameter belongs to \(\mathcal U\).
 \end{theorem}
 
 \begin{proof}
 If \(\overline G(\theta)=0\), then
-\[
-  P_\theta\mu_\theta=\mu_\theta,
-  \qquad
-  G(\mu_\theta,\theta)=0,
-\]
+\(P_\theta\mu_\theta=\mu_\theta\) and \(G(\mu_\theta,\theta)=0\),
 so Proposition~\ref{prop:all-fixed-points} gives the invariant probability
 measure \(\mu_\theta\otimes\delta_\theta\).
 
 Conversely, let $\rho$ be an invariant probability measure
 whose physical marginal belongs to $B_s(X)$ and whose
-controller parameter belongs to $U$.
+controller parameter belongs to $\mathcal U$.
   Proposition~\ref{prop:all-fixed-points}
-implies that
-\[
-  \rho=\mu\otimes\delta_\theta,
-  \qquad
-  P_\theta\mu=\mu,
-  \qquad
-  G(\mu,\theta)=0.
-\]
+implies that \(\rho=\mu\otimes\delta_\theta\), \(P_\theta\mu=\mu\), and \(G(\mu,\theta)=0\).
 Uniqueness of the frozen physical invariant measure gives
 \(\mu=\mu_\theta\), and therefore \(\overline G(\theta)=0\).  Distinct
 parameter values give distinct Dirac parameter marginals, proving injectivity.
@@ -1273,7 +1257,7 @@ Assume the hypotheses of Theorem~\ref{thm:equilibrium-correspondence}.  If
 \(\overline G\) has exactly one zero \(\theta_*\) in \(\mathcal U\), then $\rho_*:=\mu_{\theta_*}\otimes\delta_{\theta_*}$
 is the unique invariant probability measure of $\STO_\delta$
 whose physical marginal belongs to $B_s(X)$ and whose
-controller parameter lies in $U$.
+controller parameter lies in $\mathcal U$.
 \end{corollary}
 
 \begin{proof}
@@ -1303,8 +1287,7 @@ Under Assumption~\ref{ass:stationary-continuity}, the reduced learning field
 Assume the hypotheses of Theorem~\ref{thm:equilibrium-correspondence} and
 Assumption~\ref{ass:stationary-continuity}.  Let
 \(\Omega\subset\R^p\) be bounded and open, with
-\(\overline\Omega\subset\mathcal U\), and suppose
-\footnote{Here $\deg(\overline G,\Omega,0)$ denotes the Brouwer degree of the
+\(\overline\Omega\subset\mathcal U\), and suppose\footnote{Here $\deg(\overline G,\Omega,0)$ denotes the Brouwer degree of the
 continuous map $\overline G:\overline\Omega\to\mathbb R^p$ with respect to
 the value $0$, defined when $0\notin\overline G(\partial\Omega)$.  It is an
 integer-valued topological invariant that, roughly speaking, counts the zeros
@@ -1319,7 +1302,6 @@ D\overline G(\theta_i)$.}
   0\notin\overline G(\partial\Omega),
   \qquad
   \deg(\overline G,\Omega,0)\neq0.
-  \label{eq:nonzero-degree}
 \]
 Then \(\STO_\delta\) has an invariant probability measure
 \[
@@ -1339,11 +1321,9 @@ We show a first practical way to verify that the Brouwer degree is not null and 
 
 \begin{corollary}[Outward-pointing criterion]
 \label{cor:outward-pointing-existence}
-
-
 Assume the hypotheses of Theorem~\ref{thm:equilibrium-correspondence}
 and Assumption~\ref{ass:stationary-continuity}.
-Let $\overline{B_R(\theta_0)}\subset U$.
+Let $\overline{B_R(\theta_0)}\subset\mathcal U$.
   If
 \begin{equation}
   \left\langle\overline G(\theta),\theta-\theta_0\right\rangle>0
@@ -1379,7 +1359,7 @@ multiple critical points, and neural-network symmetries in the interior.
 In applications one normally verifies a boundary or homotopy criterion rather
 than computing the degree from its definition. We now outline some different ways to verify that the degree is not null.
 
-\paragraph{Boundary coercivity.}
+\paragraph{Boundary coercivity}
 A sufficient condition for
 \eqref{eq:outward-pointing-condition} is
 \begin{equation}
@@ -1398,7 +1378,7 @@ remains $\overline G(\theta)=0$.
 
 
 
-In practical machine learning applications, this coercivity condition can be  satisfied by applying \(L_2\) regularization (weight decay) \cite{goodfellow2016deep}. 
+In practical machine learning applications, this coercivity condition can be  satisfied by applying \(L_2\) regularization (weight decay) \citep{goodfellow2016deep}. 
 The regularization adds an outward contribution proportional to $\theta$
 to the reduced learning field, ensuring the Brouwer degree
 boundary condition whenever this contribution dominates
@@ -1407,10 +1387,11 @@ This mechanism is made explicit in the example of
 Section~\ref{sec:duffing-example}.
 
 
-\paragraph{Homotopy to a nominal model.}
-Let $G_0:\overline\Omega\to\mathbb R^p$ be continuous,
-with $0\notin G_0(\partial\Omega)$ and
-$\deg(G_0,\Omega,0)\ne0$. The boundary estimate
+\paragraph{Homotopy to a nominal model}
+Let $\overline G_0:\overline\Omega\to\mathbb R^p$ be continuous,
+with $0\notin\overline G_0(\partial\Omega)$ and
+$\deg(\overline G_0,\Omega,0)\ne0$. {\emergencystretch=2em
+The boundary estimate
 \begin{equation}
   \sup_{\theta\in\partial\Omega}
   \norm{\overline G(\theta)-\overline G_0(\theta)}
@@ -1421,9 +1402,9 @@ $\deg(G_0,\Omega,0)\ne0$. The boundary estimate
 prevents zeros along the straight-line homotopy, and therefore
 \(\deg(\overline G,\Omega,0)=\deg(\overline G_0,\Omega,0)\).  The reference
 field may come from a nominal plant, a simplified controller, or an offline
-model.
+model.\par}
 
-\paragraph{Validated approximation.}
+\paragraph{Validated approximation}
 The same argument applies to a numerical field \(\overline G_N\).  If
 \begin{equation}
   \sup_{\theta\in\partial\Omega}
@@ -1464,17 +1445,10 @@ while \eqref{eq:iterate-factorization} gives
 for every \(n\geq1\).  Thus the  asymptotic stability problem for $\STO_\delta$ is
 equivalent to the stability problem for the pair dynamics \(\Phi_\delta\).
 
-At \(\delta=0\),
-\[
-  \Phi_0(\mu,\theta)=(P_\theta\mu,\theta),
-\]
+At \(\delta=0\), \(\Phi_0(\mu,\theta)=(P_\theta\mu,\theta)\),
 so the controller coordinate is neutral.  Whenever
 \(P_\theta\mu_\theta=\mu_\theta\), the pair \((\mu_\theta,\theta)\) and the
-corresponding measure
-\begin{equation}
-  \rho_\theta:=\mu_\theta\otimes\delta_\theta
-  \label{eq:equilibrium-family}
-\end{equation}
+corresponding measure \(\rho_\theta:=\mu_\theta\otimes\delta_\theta\)
 are equilibria.  The zero-learning-rate system therefore possesses a finite-dimensional center family rather than a single isolated equilibrium.
 For positive learning rate, we now develop below a criterion ensuring that a certain fixed point of the STO is attractive and hence also locally unique.
 
@@ -1482,56 +1456,20 @@ Let \(\rho_*=\mu_*\otimes\delta_{\theta_*}\) be a selected adaptive
 equilibrium, for example one supplied by
 Theorem~\ref{thm:degree-existence}, with \(\mu_*\in B_s(X)\) and
 \(\theta_*\in\operatorname{int}(\ThetaSet)\).  Define
-\begin{equation}
-  V_s(X):=\{\eta\in B_s(X):\eta(X)=0\}.
-  \label{eq:zero-mass-space}
-\end{equation}
+\(V_s(X):=\{\eta\in B_s(X):\eta(X)=0\}\).
 On the pair space we use the local product distance
-\begin{equation}
-  d_{\mathrm{pair},s}
-  \bigl((\mu,\theta),(\mu_*,\theta_*)\bigr)
-  :=\norm{\mu-\mu_*}_s+\norm{\theta-\theta_*}.
-  \label{eq:pair-strong-distance}
-\end{equation}
+\(d_{\mathrm{pair},s}\bigl((\mu,\theta),(\mu_*,\theta_*)\bigr):=\norm{\mu-\mu_*}_s+\norm{\theta-\theta_*}\).
 This formula also gives the monokinetic set the structure of a metric space.
 
 A compatible ambient metric is obtained on the class of product probability measures
-\[
-  \mathcal A_s
-  :=
-  \left\{
-    \mu\otimes m:
-    \mu\in\mathcal P(X)\cap B_s(X),\
-    m\in\mathcal P_1(\Theta)
-  \right\}
-\]
+\(\mathcal A_s := \bigl\{\mu\otimes m : \mu\in\mathcal P(X)\cap B_s(X),\ m\in\mathcal P_1(\Theta)\bigr\}\)
 by setting
-\[
-  d_{\mathcal A_s}(\mu\otimes m,\nu\otimes n)
-  :=
-  \|\mu-\nu\|_s+W_1(m,n),
-\]
+\(d_{\mathcal A_s}(\mu\otimes m,\nu\otimes n):=\|\mu-\nu\|_s+W_1(m,n)\),
 where $W_1$ is the Wasserstein distance induced by the
-Euclidean norm on $\Theta$.
-\footnote{
-Since
-\[
-  \left\|\int_\Theta\theta\,dm(\theta)
-          -\int_\Theta\theta\,dn(\theta)\right\|
-  \leq W_1(m,n),
-\]
-the reduction map satisfies
-\[
-  d_{\mathrm{pair},s}(R\rho,R\sigma)
-  \leq d_{\mathcal A_s}(\rho,\sigma).
-\]
-Moreover, on monokinetic measures,
-\[
-  d_{\mathcal A_s}
-  (\mu\otimes\delta_\theta,\nu\otimes\delta_\vartheta)
-  =
-  \|\mu-\nu\|_s+\|\theta-\vartheta\|.
-\]
+Euclidean norm on $\Theta$.\footnote{Since
+$\left\|\int_\Theta\theta\,dm(\theta)-\int_\Theta\theta\,dn(\theta)\right\|\leq W_1(m,n)$,
+the reduction map satisfies $d_{\mathrm{pair},s}(\mathcal R\rho,\mathcal R\sigma)\leq d_{\mathcal A_s}(\rho,\sigma)$.
+Moreover, on monokinetic measures, $d_{\mathcal A_s}(\mu\otimes\delta_\theta,\nu\otimes\delta_\vartheta)=\|\mu-\nu\|_s+\|\theta-\vartheta\|$.
 Thus the reduction map $\mathcal R$ is $1$-Lipschitz
 from $(\mathcal A_s,d_{\mathcal A_s})$ to the pair space,
 while the monokinetic embedding $\iota$ is an isometry.
@@ -1539,37 +1477,13 @@ These properties allow us to transfer the pair-space
 stability estimate to $\mathcal A_s$ in
 Corollary~\ref{cor:ambient-metric-stability}.}
 
-
-
-%For ambient probability measures whose physical marginals belong to
-%\(B_s(X)\), the reduction map induces the corresponding pseudodistance
-%\begin{equation}
-%  d_{\mathcal R,s}(\rho_1,\rho_2)
-%  :=\norm{\mu_{\rho_1}-\mu_{\rho_2}}_s
-%    +\norm{\bar\theta_{\rho_1}-\bar\theta_{\rho_2}}.
-%  \label{eq:retraction-pseudodistance}
-%\end{equation}
-%It is generally only a pseudodistance on \(\ProbThetaOne(\Z)\), because different
-%joint measures may have the same physical marginal and the same barycentric
-%controller.  This loss of separation is natural here: by construction such
-%measures generate exactly the same future orbit after one application of the
-%STO.
-
 \begin{assumption}[Local differentiability of the adaptive dynamics]
 \label{ass:local-adaptive-C1}
-Equip
-\[
-  V_s(X):=\{\eta\in B_s(X):\eta(X)=0\}
-\]
+Equip \(V_s(X):=\{\eta\in B_s(X):\eta(X)=0\}\)
 with the norm inherited from \(B_s(X)\), and equip
-\[
-  E_s:=V_s(X)\times\R^p
-\]
+\(E_s:=V_s(X)\times\R^p\)
 with the product norm
-\[
-  \norm{(\eta,v)}_{E_s}
-  :=\norm{\eta}_s+\norm{v},
-\]
+\(\norm{(\eta,v)}_{E_s}:=\norm{\eta}_s+\norm{v}\),
 where \(\norm{\cdot}\) is the Euclidean norm on \(\R^p\).
 
 There exist open neighborhoods
@@ -1577,38 +1491,20 @@ There exist open neighborhoods
 \(\mathcal W\subset\R^p\) of zero, with
 \(\theta_*+\mathcal W\subseteq\ThetaSet\), such that the maps
 initially defined on physically admissible pairs admit extensions
-\[
-  \mathcal F:\mathcal V\times\mathcal W\longrightarrow V_s(X),
-  \qquad
-  \mathcal F(\eta,v)
-  :=
-  P_{\theta_*+v}(\mu_*+\eta)-\mu_*,
-\]
-and
-\[
-  \mathcal G:\mathcal V\times\mathcal W\longrightarrow\R^p,
-  \qquad
-  \mathcal G(\eta,v)
-  :=
-  G(\mu_*+\eta,\theta_*+v),
-\]
+\begin{align*}
+  \mathcal F:\mathcal V\times\mathcal W\longrightarrow V_s(X), &\qquad
+  \mathcal F(\eta,v):=P_{\theta_*+v}(\mu_*+\eta)-\mu_*,\\
+  \mathcal G:\mathcal V\times\mathcal W\longrightarrow\R^p, &\qquad
+  \mathcal G(\eta,v):=G(\mu_*+\eta,\theta_*+v),
+\end{align*}
 which are continuously Fr\'echet differentiable with respect to the
 product Banach topology of \(E_s\).  
 The extension $\mathcal F$ is given by the displayed formula
-on all of $V\times W$, using the linear action of
+on all of $\mathcal V\times\mathcal W$, using the linear action of
 $P_{\theta_*+v}$ on signed measures. In particular,
-\[
-  D_\eta\mathcal F(0,0)[\eta]=P_{\theta_*}\eta.
-\]
-
-Thus
-\[
-  D\mathcal F(\eta,v)\in
-  \mathcal L(E_s,V_s(X)),
-  \qquad
-  D\mathcal G(\eta,v)\in
-  \mathcal L(E_s,\R^p),
-\]
+\(D_\eta\mathcal F(0,0)[\eta]=P_{\theta_*}\eta\).
+Thus \(D\mathcal F(\eta,v)\in\mathcal L(E_s,V_s(X))\) and
+\(D\mathcal G(\eta,v)\in\mathcal L(E_s,\R^p)\),
 and these differentials depend continuously on \((\eta,v)\) in the
 corresponding operator norms.
 \end{assumption}
@@ -1627,15 +1523,8 @@ differentiable near \((0,0)\).  Its differential at the equilibrium is
  \end{pmatrix},
  \label{eq:block-linearization}
 \end{equation}
-where \(P_*:=P_{\theta_*}\) and
-
-\begin{equation}
-  B_*v:=D_v\mathcal F(0,0)[v]
-  =\left.\frac{d}{dt}\right|_{t=0}
-    P_{\theta_*+tv}\mu_*.
-  \label{eq:Bstar}
-\end{equation}
-
+where \(P_*:=P_{\theta_*}\),
+\(B_*v:=D_v\mathcal F(0,0)[v]=\left.\frac{d}{dt}\right|_{t=0}P_{\theta_*+tv}\mu_*\), and
 \begin{align}
   C_*\eta&:=D_\mu G(\mu_*,\theta_*)[\eta],
   \label{eq:Cstar}\\
@@ -1645,10 +1534,8 @@ where \(P_*:=P_{\theta_*}\) and
 The definition of $B_*$ only requires differentiability
 of $\theta\mapsto P_\theta\mu_*$.
 Under the stronger operator-norm differentiability
-assumption introduced in Section~6, it agrees with
-\[
-  B_*v=(D_\theta P_{\theta_*}[v])\mu_*.
-\]
+assumption introduced in Section~\ref{LR}, it agrees with
+\(B_*v=(D_\theta P_{\theta_*}[v])\mu_*\).
 
 Equivalently,
 \begin{equation}
@@ -1667,7 +1554,7 @@ The upper-right block measures the first-order effect of a controller
 perturbation on the physical distribution, whereas the lower-left block is the
 feedback from the physical distribution to the learning update.
 
-Assume that the physical dynamics has a spectral gap on the zero-mass space: \footnote{Spectral gaps provide a standard mechanism for exponential
+Assume that the physical dynamics has a spectral gap on the zero-mass space:\footnote{Spectral gaps provide a standard mechanism for exponential
 relaxation in mixing hyperbolic dynamics and in stochastic
 systems. Their realization depends on the functional
 setting: hyperbolic systems often require anisotropic spaces of distributions, whereas a uniform Doeblin condition gives contraction on zero-mass measures in total variation. The latter fits the present framework
@@ -1697,8 +1584,8 @@ corresponding indirect contribution to the learning update. We remark that $\mat
 Let \(\rho_*\) be as above.  Assume:
 \begin{enumerate}[label=(S\arabic*)]
   \item Assumption~\ref{ass:local-adaptive-C1} holds;
-  \item the physical spectral-gap condition
-        \eqref{eq:fast-spectral-gap} holds;
+  \item the spectral-gap condition \eqref{eq:fast-spectral-gap} on the physical system 
+         holds;
   \item the matrix
         \begin{equation}
           M_*:=\Gammahat\mathcal J_*
@@ -1727,16 +1614,15 @@ whenever \(\mu_0\) is a probability measure and
 \((\mu_0-\mu_*,\theta_0-\theta_*)\in\mathcal N_\delta\).
 
 The linearized operator
-$A_\delta=D\Phi_\delta(\mu_*,\theta_*)$ has exactly $p$
+$\mathcal A_\delta=D\Phi_\delta(\mu_*,\theta_*)$ has exactly $p$
 eigenvalues near $1$, counted with algebraic multiplicity.
 These eigenvalues  $\lambda_j^{\mathrm{slow}}(\delta)$  converge to $1$ as $\delta\to0$ and
 describe the slow adaptive modes associated with the
-controller parameters. More precisely
-
+controller parameters. More precisely,
 \begin{equation}
   \lambda_j^{\mathrm{slow}}(\delta)
   =1-\delta\lambda_j(M_*)+o(\delta),
-  \qquad j=1,\ldots,p
+  \qquad j=1,\ldots,p,
   \label{eq:slow-multipliers}
 \end{equation}
 where $\lambda_1(M_*),\ldots,\lambda_p(M_*)$ are the
@@ -1909,7 +1795,6 @@ Thus its asymptotic linear relaxation time satisfies
 \]
 and is therefore of order $\delta^{-1}$.
 \end{proof}
-{
 
 The factorization transfers pair-space stability to the
 space $\mathcal A_s$ of product probability measures,
@@ -1923,9 +1808,7 @@ $0<\delta<\delta_0$.
 Let $\rho_*=\mu_*\otimes\delta_{\theta_*}$.
 There exists $\varepsilon_\delta>0$ such that every
 $\rho_0=\mu_0\otimes m_0\in\mathcal A_s$ satisfying
-\[
-  d_{\mathcal A_s}(\rho_0,\rho_*)<\varepsilon_\delta
-\]
+$d_{\mathcal A_s}(\rho_0,\rho_*)<\varepsilon_\delta$
 has iterates in $\mathcal A_s$ and satisfies
 \begin{equation}
   d_{\mathcal A_s}(\STO_\delta^n\rho_0,\rho_*)
@@ -1943,46 +1826,20 @@ $(\mathcal A_s,d_{\mathcal A_s})$.
 \end{corollary}
 
 \begin{proof}
-Let
-\[
-  \bar\theta_0:=\int_\Theta\theta\,dm_0(\theta).
-\]
-Since
-\[
-  \|\bar\theta_0-\theta_*\|
-  \leq
-  \int_\Theta\|\theta-\theta_*\|\,dm_0(\theta)
-  =W_1(m_0,\delta_{\theta_*}),
-\]
-we have
-\[
-  \|\mu_0-\mu_*\|_s+\|\bar\theta_0-\theta_*\|
-  \leq d_{\mathcal A_s}(\rho_0,\rho_*).
-\]
-Choose $\varepsilon_\delta>0$ sufficiently small that
-this bound ensures
-\[
-  (\mu_0-\mu_*,\bar\theta_0-\theta_*)\in\mathcal N_\delta.
-\]
-Write
-\[
-  (\mu_n,\theta_n)
-  :=\Phi_\delta^n(\mu_0,\bar\theta_0).
-\]
-By \eqref{eq:iterate-factorization}, for every $n\geq1$,
-\[
-  \STO_\delta^n\rho_0=\mu_n\otimes\delta_{\theta_n}.
-\]
+Let $\bar\theta_0:=\int_\Theta\theta\,dm_0(\theta)$.
+Since $\|\bar\theta_0-\theta_*\|\leq\int_\Theta\|\theta-\theta_*\|\,dm_0(\theta)=W_1(m_0,\delta_{\theta_*})$,
+we have $\|\mu_0-\mu_*\|_s+\|\bar\theta_0-\theta_*\|\leq d_{\mathcal A_s}(\rho_0,\rho_*)$.
+Choose $\varepsilon_\delta>0$ sufficiently small that this bound ensures
+$(\mu_0-\mu_*,\bar\theta_0-\theta_*)\in\mathcal N_\delta$, and write
+$(\mu_n,\theta_n):=\Phi_\delta^n(\mu_0,\bar\theta_0)$.
+By \eqref{eq:iterate-factorization}, $\STO_\delta^n\rho_0=\mu_n\otimes\delta_{\theta_n}$ for every $n\geq1$.
 Consequently, Theorem~\ref{thm:local-stability} gives
 \[
 \begin{aligned}
   d_{\mathcal A_s}(\STO_\delta^n\rho_0,\rho_*)
   &=\|\mu_n-\mu_*\|_s+\|\theta_n-\theta_*\|\\
-  &\leq
-  C_\delta q_\delta^n
-  \bigl(\|\mu_0-\mu_*\|_s+\|\bar\theta_0-\theta_*\|\bigr)\\
-  &\leq
-  C_\delta q_\delta^n d_{\mathcal A_s}(\rho_0,\rho_*).
+  &\leq C_\delta q_\delta^n\bigl(\|\mu_0-\mu_*\|_s+\|\bar\theta_0-\theta_*\|\bigr)
+  \leq C_\delta q_\delta^n d_{\mathcal A_s}(\rho_0,\rho_*).
 \end{aligned}
 \]
 The case $n=0$ follows from $C_\delta\geq1$.
@@ -2017,21 +1874,13 @@ the local stability mechanism are those of the pair dynamics.
 \label{ass:physical-regularity}
 In addition to Assumption~\ref{ass:physical-branch}, suppose that:
 \begin{enumerate}[label=(\roman*)]
-  \item the map
-        \[
-          \mathcal U\ni\theta\longmapsto
-          P_\theta\in\mathcal L(B_s(X),B_s(X))
-        \]
+  \item the map \(\mathcal U\ni\theta\longmapsto P_\theta\in\mathcal L(B_s(X),B_s(X))\)
         is continuously Fr\'echet differentiable;
   \item for every \(\theta\in\mathcal U\), the restriction
-        \((\Id-P_\theta)|_{V_s(X)}\) is boundedly invertible.  We write
-        \begin{equation}
-          R_\theta:=(\Id-P_\theta)^{-1}:V_s(X)\to V_s(X).
-          \label{eq:physical-resolvent}
-        \end{equation}
+        \((\Id-P_\theta)|_{V_s(X)}\) is boundedly invertible; we write
+        \(R_\theta:=(\Id-P_\theta)^{-1}:V_s(X)\to V_s(X)\).
 \end{enumerate}
 \end{assumption}
-
 
 The term $(D_\theta P_\theta[v])\mu_\theta$ describes the
 first-order change produced by perturbing the controller
@@ -2040,12 +1889,7 @@ The inverse $R_\theta$ converts this perturbation into the
 corresponding stationary response.
 When $r(P_\theta|_{V_s(X)})<1$, this response also admits
 the convergent representation
-\[
-  D_\theta\mu_\theta[v]
-  =\sum_{n=0}^{\infty}
-    P_\theta^n(D_\theta P_\theta[v])\mu_\theta.
-\]
-
+\(D_\theta\mu_\theta[v]=\sum_{n=0}^{\infty}P_\theta^n(D_\theta P_\theta[v])\mu_\theta\).
 
 The following proposition is a classical linear-response
 result, stated here in the present functional framework.
@@ -2059,9 +1903,7 @@ perturbation.
 \label{prop:physical-LR}
 Under Assumptions~\ref{ass:physical-branch} and
 \ref{ass:physical-regularity}, the map
-\[
-  \mathcal U\ni\theta\longmapsto\mu_\theta\in B_s(X)
-\]
+\(\mathcal U\ni\theta\longmapsto\mu_\theta\in B_s(X)\)
 is continuously Fr\'echet differentiable.  For every \(v\in\R^p\),
 \begin{equation}
   \boxed{
@@ -2075,38 +1917,25 @@ is continuously Fr\'echet differentiable.  For every \(v\in\R^p\),
 \begin{proof}
 Fix \(\theta_0\in\mathcal U\) and work on the affine space of unit-mass
 elements \(\mu_{\theta_0}+V_s(X)\).  Define
-\[
-  \mathcal F(\theta,\eta)
-  :=P_\theta(\mu_{\theta_0}+\eta)-(\mu_{\theta_0}+\eta),
-  \qquad \eta\in V_s(X).
-\]
+\(\mathcal F(\theta,\eta):=P_\theta(\mu_{\theta_0}+\eta)-(\mu_{\theta_0}+\eta)\)
+(\(\eta\in V_s(X)\)).
 Because every \(P_\theta\) preserves total mass,
 \(\mathcal F(\theta,\eta)\in V_s(X)\).  Moreover,
-\[
-  \mathcal F(\theta_0,0)=0,
-  \qquad
-  D_\eta\mathcal F(\theta_0,0)=P_{\theta_0}-\Id.
-\]
+\(\mathcal F(\theta_0,0)=0\) and \(D_\eta\mathcal F(\theta_0,0)=P_{\theta_0}-\Id\).
 The last operator is boundedly invertible on \(V_s(X)\) by
 Assumption~\ref{ass:physical-regularity}.  The implicit-function theorem therefore gives a unique local continuously
 differentiable mass-one invariant branch in the strong topology.  For nearby
 \(\theta\), let \(\widetilde\mu_\theta\) denote this branch.  The prescribed
 invariant probability \(\mu_\theta\) also belongs to \(B_s(X)\), and
 \(\widetilde\mu_\theta-\mu_\theta\in V_s(X)\) satisfies
-\[
-  (\Id-P_\theta)(\widetilde\mu_\theta-\mu_\theta)=0.
-\]
+\((\Id-P_\theta)(\widetilde\mu_\theta-\mu_\theta)=0\).
 Invertibility of \(\Id-P_\theta\) on \(V_s(X)\) therefore gives
 \(\widetilde\mu_\theta=\mu_\theta\).  Since \(\theta_0\) is arbitrary,
 the stationary branch is continuously differentiable on \(\mathcal U\).
 
 Differentiating \(P_\theta\mu_\theta=\mu_\theta\) in the direction \(v\)
 gives
-\[
-  \bigl(D_\theta P_\theta[v]\bigr)\mu_\theta
-  +P_\theta D_\theta\mu_\theta[v]
-  =D_\theta\mu_\theta[v].
-\]
+\(\bigl(D_\theta P_\theta[v]\bigr)\mu_\theta+P_\theta D_\theta\mu_\theta[v]=D_\theta\mu_\theta[v]\).
 Since \(\mu_\theta(X)=1\), one has
 \(D_\theta\mu_\theta[v]\in V_s(X)\).  Differentiating mass preservation of
 \(P_\theta\) also shows
@@ -2128,10 +1957,7 @@ the controlled plant.
 \begin{assumption}[Differentiability of the learning field]
 \label{ass:learning-C1}
 In addition to Assumption~\ref{ass:stationary-continuity}, suppose that the
-restriction
-\[
-  G:B_s(X)\times\mathcal U\to\R^p
-\]
+restriction \(G:B_s(X)\times\mathcal U\to\R^p\)
 is continuously Fr\'echet differentiable in both variables.
 \end{assumption}
 
@@ -2195,17 +2021,11 @@ Assumption~\ref{ass:local-adaptive-C1} hold.  Then
 
 \begin{proof}
 At \(\theta_*\), Proposition~\ref{prop:physical-LR} gives
-\[
-  D_\theta\mu_{\theta_*}[v]
-  =R_*B_*v.
-\]
+\(D_\theta\mu_{\theta_*}[v]=R_*B_*v\).
 Substituting this identity into
 \eqref{eq:effective-gradient-derivative}, and using the definitions
 \eqref{eq:Cstar}--\eqref{eq:Hstar}, gives
-\[
-  D\overline G(\theta_*)[v]
-  =H_*v+C_*R_*B_*v
-\]
+\(D\overline G(\theta_*)[v]=H_*v+C_*R_*B_*v\)
 for every \(v\in\R^p\).
 \end{proof}
 
@@ -2234,7 +2054,7 @@ We remark that this conclusion does not require the stability condition
 of Theorem~\ref{thm:local-stability}.
 \end{remark}
 
-\paragraph{A convenient positivity condition.}
+\paragraph{A convenient positivity condition}
 Although $G(\mu,\theta)$ is a loss gradient for fixed $\mu$,
 the reduced field $\overline G$ need not itself be a gradient:
 the dependence of $\mu_\theta$ on $\theta$ can make
@@ -2244,18 +2064,13 @@ If \(\Gammahat\) is symmetric positive definite and the symmetric part of
 \(D\overline G(\theta_*)\) is positive definite, then
 \(\Gammahat D\overline G(\theta_*)\) is positive stable.  Indeed,
 \(\Gammahat D\overline G(\theta_*)\) is similar to
-\[
-  \Gammahat^{1/2}
-  D\overline G(\theta_*)
-  \Gammahat^{1/2},
-\]
+\(\Gammahat^{1/2}D\overline G(\theta_*)\Gammahat^{1/2}\),
 whose symmetric part is positive definite; hence all of its eigenvalues have
 strictly positive real part.
 
-\paragraph{Degree and local index.}
+\paragraph{Degree and local index}
 If the zeros of \(\overline G\) in \(\Omega\) are isolated and
 nondegenerate, then
-
 \[
   \deg(\overline G,\Omega,0)
   =
@@ -2314,177 +2129,28 @@ Thus the derivative of the reduced equilibrium equation
 also determines the stability of slow adaptation.
 \end{enumerate}
 
-Several extensions remain open. Applying these criteria to higher--dimensional robotic systems, such as compliant aerial interaction \cite{AuconePallottino2024,TognonPallottino2018} or exoskeleton gait adaptation \cite{lippi2021icinco}, requires verifying uniform mixing, stationary-branch differentiability, and degree boundary conditions for the corresponding physical kernels. Extending the explicit estimates from linear readouts to deep nonlinear parameterizations (motivated empirically by Section~\ref{sec:nonconvex_extension}) requires accounting for parameter symmetries, potentially on a quotient or policy space, and controlling the radial growth of internal layer gradients. Finally, incorporating finite-batch stochastic approximation noise, actor--critic states, replay buffers, or time--dependent references will require enlarging the autonomous state space or weakening the strong product--pace differentiability assumptions via two--norm transfer--operator techniques \cite{CastorriniGalatoloTanziJNS}.
-
-
-
+Several extensions remain open. Applying these criteria to higher-dimensional robotic systems, such as compliant aerial interaction \citep{AuconePallottino2024,TognonPallottino2018} or exoskeleton gait adaptation \citep{lippi2021icinco}, requires verifying uniform mixing, stationary-branch differentiability, and degree boundary conditions for the corresponding physical kernels. Extending the explicit estimates from linear readouts to deep nonlinear parameterizations (motivated empirically by Section~\ref{sec:nonconvex_extension}) requires accounting for parameter symmetries, potentially on a quotient or policy space, and controlling the radial growth of internal layer gradients. Finally, incorporating finite-batch stochastic approximation noise, actor-critic states, replay buffers, or time-dependent references will require enlarging the autonomous state space or weakening the strong product-space differentiability assumptions via two-norm transfer-operator techniques \citep{CastorriniGalatoloTanziJNS}.
 
 \section*{Code and Data Availability}
-The simulation code, Ulam transfer-operator discretization solvers, precomputed datasets, and figure-generation scripts reproducing all numerical experiments in Section~\ref{sec:duffing-example} and Section~\ref{sec:empirical-validation} are openly available at
+The simulation code, Ulam transfer-operator discretization solvers, precomputed datasets, and figure-generation scripts reproducing all numerical experiments in Sections~\ref{sec:duffing-example} and~\ref{sec:empirical-validation} are openly available at
 \begin{center}
   \url{https://github.com/VittorioFreiburg/sto-adaptive-control}
 \end{center}
-and permanently archived on Zenodo under DOI \href{https://doi.org/10.5281/zenodo.24112629}{\texttt{10.5281/zenodo.24112629}}.
+and permanently archived on Zenodo under DOI \href{https://doi.org/10.5281/zenodo.24112628}{\texttt{10.5281/zenodo.24112628}}. A supplementary reproducibility document---provided as supplementary material and archived alongside the code---reports complete initial conditions, random seeds, algorithmic protocols, numerical implementation audits, and auxiliary deployment ablations.
 
-\begin{thebibliography}{99}
+\section*{Acknowledgments}
+The authors used ChatGPT (OpenAI) and Gemini (Google) to assist with drafting and
+revising the manuscript, discussing relevant literature,  mathematical formulations, arguments and numerical code. 
+ The authors assume responsibility for all content.
+S.G. acknowledges MIUR Excellence Department Project awarded to the
+Department of Mathematics, University of Pisa, CUP I57G22000700001.
 
-\bibitem{AnnaswamyFradkov2021}
-Annaswamy, A.M., Fradkov, A.L.: A Historical Perspective of Adaptive Control and Learning. \emph{Annu. Rev. Control} \textbf{52}, 18--41 (2021). \url{https://doi.org/10.1016/j.arcontrol.2021.10.014}
 
-\bibitem{Annaswamy2023}
-Annaswamy, A.M.: Adaptive Control and Intersections with Reinforcement Learning. \emph{Annu. Rev. Control Robot. Auton. Syst.} \textbf{6}, 65--93 (2023). \url{https://doi.org/10.1146/annurev-control-062922-090153}
 
-\bibitem{AuconePallottino2024}
-Aucone, E., Geckeler, C., Morra, D., Pallottino, L., Mintchev, S.: Synergistic morphology and feedback control for traversal of unknown compliant obstacles with aerial robots. \emph{Nat. Commun.} \textbf{15}, 2646 (2024). \url{https://doi.org/10.1038/s41467-024-46967-5}
 
-\bibitem{BL}
-Bahsoun, W., Liverani, C.: Mean field coupled dynamical systems: Bifurcations and phase transitions. \emph{Adv. Math.} \textbf{463}, 110115 (2025). \url{https://doi.org/10.1016/j.aim.2025.110115}
+\vskip 0.2in
 
-\bibitem{Baladi2014}
-Baladi, V.:
-Linear response, or else.
-In: \emph{Proceedings of the International Congress of
-Mathematicians, Seoul 2014}, Vol.~III, pp.~525--545.
-Kyung Moon Sa (2014).
-\url{https://arxiv.org/abs/1408.2937}
-
-\bibitem{BKZ}
-Bardet, J.-B., Keller, G., Zweim\"uller, R.:
-Stochastically Stable Globally Coupled Maps with Bistable
-Thermodynamic Limit.
-\emph{Commun. Math. Phys.} \textbf{292}, 237--270 (2009).
-\url{https://doi.org/10.1007/s00220-009-0854-9}
-
-\bibitem{BrownHodKalemaj2022}
-Brown, G., Hod, S., Kalemaj, I.: Performative Prediction in a Stateful World. \emph{Proc. Mach. Learn. Res.} \textbf{151}, 6045--6061 (2022). \url{https://proceedings.mlr.press/v151/brown22b.html}
-
-\bibitem{BrunkeEtAl2022}
-Brunke, L., Greeff, M., Hall, A.W., Yuan, Z., Zhou, S., Panerati, J., Schoellig, A.P.: Safe Learning in Robotics: From Learning-Based Control to Safe Reinforcement Learning. \emph{Annu. Rev. Control Robot. Auton. Syst.} \textbf{5}, 411--444 (2022). \url{https://doi.org/10.1146/annurev-control-042920-020211}
-
-\bibitem{BruntonEtAl2020}
-Brunton, S.L., Noack, B.R., Koumoutsakos, P.:
-Machine Learning for Fluid Mechanics.
-\emph{Annu. Rev. Fluid Mech.} \textbf{52}, 477--508 (2020).
-\url{https://doi.org/10.1146/annurev-fluid-010719-060214}
-
-\bibitem{CastorriniGalatoloTanziJNS}
-Castorrini, R., Galatolo, S., Tanzi, M.: The Differential of Self-Consistent Transfer Operators and the Local Convergence to Equilibrium of Mean Field Strongly Coupled Dynamical Systems. \emph{J. Nonlinear Sci.} \textbf{35}, 78 (2025). \url{https://doi.org/10.1007/s00332-025-10177-0}
-
-\bibitem{CastorriniGalatoloTanziCones2026}
-Castorrini, R., Galatolo, S., Tanzi, M.:
-Stability of Fixed Points for Nonlinear Selfconsistent
-Transfer Operators via Cone Contractions.
-\emph{Journal of Statistical Physics}
-\textbf{193}, article 27 (2026).
-\url{https://doi.org/10.1007/s10955-026-03586-2}
-
-\bibitem{DulacArnoldEtAl2021}
-Dulac-Arnold, G., Levine, N., Mankowitz, D.J., Li, J., Paduraru, C., Gowal, S., Hester, T.: Challenges of Real-World Reinforcement Learning: Definitions, Benchmarks and Analysis. \emph{Mach. Learn.} \textbf{110}, 2419--2468 (2021). \url{https://doi.org/10.1007/s10994-021-05961-4}
-
-\bibitem{GalatoloGiulietti2019}
-Galatolo, S., Giulietti, P.:
-A linear response for dynamical systems with additive noise.
-\emph{Nonlinearity}
-\textbf{32}(6), 2269--2301 (2019).
-\url{https://doi.org/10.1088/1361-6544/ab0c2e}
-
-\bibitem{GalatoloCMP}
-Galatolo, S.: Self-Consistent Transfer Operators: Invariant Measures, Convergence to Equilibrium, Linear Response and Control of the Statistical Properties. \emph{Commun. Math. Phys.} \textbf{395}, 715--772 (2022). \url{https://doi.org/10.1007/s00220-022-04444-4}
-
-\bibitem{GalatoloLucarini2026}
-Galatolo, S., Lucarini, V.:
-A Mathematical Framework for Linear Response Theory
-for Nonautonomous Systems.
-arXiv:2603.19509 (2026).
-\url{https://doi.org/10.48550/arXiv.2603.19509}
-
-\bibitem{GNT}
-Galatolo, S., Nisoli, I., Tanzi, M.:
-\emph{Certified computation of stationary measures for self-consistent
-transfer operators}, in preparation.
-
-\bibitem{goodfellow2016deep}
-Goodfellow, I., Bengio, Y., Courville, A.: \emph{Deep Learning}. MIT Press (2016)
-
-\bibitem{HairerMajda2010}
-Hairer, M., Majda, A.J.:
-A simple framework to justify linear response theory.
-\emph{Nonlinearity}
-\textbf{23}(4), 909--922 (2010).
-\url{https://doi.org/10.1088/0951-7715/23/4/008}
-
-\bibitem{HauswirthEtAl2024}
-Hauswirth, A., He, Z., Bolognani, S., Hug, G., D\"orfler, F.: Optimization Algorithms as Robust Feedback Controllers. \emph{Annu. Rev. Control} \textbf{57}, 100941 (2024). \url{https://doi.org/10.1016/j.arcontrol.2024.100941}
-
-\bibitem{hunt1992neural}
-Hunt, K.J., Sbarbaro, D., \.Zbikowski, R., Gawthrop, P.J.: Neural networks for control systems---A survey. \emph{Automatica} \textbf{28}, 1083--1112 (1992). \url{https://doi.org/10.1016/0005-1098(92)90053-I}
-
-\bibitem{kang2022lyapunovdensitymodelsconstraining}
-Kang, K., Gradu, P., Choi, J., Janner, M., Tomlin, C., Levine, S.: Lyapunov Density Models: Constraining Distribution Shift in Learning-Based Control. \emph{Proc. Mach. Learn. Res.} \textbf{162}, 10708--10733 (2022). \url{https://proceedings.mlr.press/v162/kang22a.html}
-
-\bibitem{KondaTsitsiklis2003}
-Konda, V.R., Tsitsiklis, J.N.:
-Linear stochastic approximation driven by slowly varying
-Markov chains.
-\emph{Systems \& Control Letters}
-\textbf{50}(2), 95--102 (2003).
-\url{https://doi.org/10.1016/S0167-6911(03)00132-4}
-
-\bibitem{levine2016end}
-Levine, S., Finn, C., Darrell, T., Abbeel, P.: End-to-End Training of Deep Visuomotor Policies. \emph{J. Mach. Learn. Res.} \textbf{17}, 1--40 (2016). \url{https://doi.org/10.48550/arxiv.1504.00702}
-
-\bibitem{LiWai2022}
-Li, Q., Wai, H.-T.: State Dependent Performative Prediction with Stochastic Approximation. \emph{Proc. Mach. Learn. Res.} \textbf{151}, 3164--3186 (2022). \url{https://proceedings.mlr.press/v151/li22f.html}
-
-\bibitem{lippi2018prediction}
-Lippi, V.: Prediction in the Context of a Human-Inspired Posture Control Model. \emph{Robotics and Autonomous Systems} \textbf{107}, 63--70 (2018). \url{https://doi.org/10.1016/j.robot.2018.05.012}
-
-\bibitem{lippi2021icinco}
-Lippi, V., Camardella, C., Filippeschi, A., Porcini, F.: Identification of Gait Phases with Neural Networks for Smooth Transparent Control of a Lower Limb Exoskeleton. In: \emph{Proceedings of the 18th International Conference on Informatics in Control, Automation and Robotics}, pp. 171--178 (2021). \url{https://doi.org/10.5220/0010554400002994}
-
-\bibitem{LippiActionError}
-Lippi, V.: Learning Changes the World and Then What Was Learned Has Changed: Training and Deploying Neural Networks in the Control Loop. In: \emph{Proceedings of the 23rd International Conference on Informatics in Control, Automation and Robotics}, Vol.~1, pp. 15--26 (2026). \url{https://doi.org/10.5220/0015198100004979}
-
-\bibitem{LiuLiWai2024}
-Liu, H., Li, Q., Wai, H.-T.: Two-Timescale Derivative-Free Optimization for Performative Prediction with Markovian Data. \emph{Proc. Mach. Learn. Res.} \textbf{235}, 31425--31450 (2024). \url{https://proceedings.mlr.press/v235/liu24s.html}
-
-\bibitem{MandalEtAl2023}
-Mandal, D., Triantafyllou, S., Radanovic, G.: Performative Reinforcement Learning. \emph{Proc. Mach. Learn. Res.} \textbf{202}, 23642--23680 (2023). \url{https://proceedings.mlr.press/v202/mandal23a.html}
-
-\bibitem{NarendraParthasarathy1990}
-Narendra, K.S., Parthasarathy, K.: Identification and Control of Dynamical Systems Using Neural Networks. \emph{IEEE Trans. Neural Netw.} \textbf{1}, 4--27 (1990). \url{https://doi.org/10.1109/72.80202}
-
-\bibitem{PerdomoEtAl2020}
-Perdomo, J., Zrnic, T., Mendler-D\"unner, C., Hardt, M.: Performative Prediction. \emph{Proc. Mach. Learn. Res.} \textbf{119}, 7599--7609 (2020). \url{https://proceedings.mlr.press/v119/perdomo20a.html}
-
-\bibitem{APK}
-Pikovsky, A.S., Kurths, J.: Do globally coupled maps really violate the law of large numbers? \emph{Phys. Rev. Lett.} \textbf{72}(11), 1644--1646 (1994). \url{https://doi.org/10.1103/PhysRevLett.72.1644}
-
-\bibitem{Recht2019}
-Recht, B.: A Tour of Reinforcement Learning: The View from Continuous Control. \emph{Annu. Rev. Control Robot. Auton. Syst.} \textbf{2}, 253--279 (2019). \url{https://doi.org/10.1146/annurev-control-053018-023825}
-
-\bibitem{RossGordonBagnell2011}
-Ross, S., Gordon, G., Bagnell, D.: A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning. \emph{Proc. Mach. Learn. Res.} \textbf{15}, 627--635 (2011). \url{https://proceedings.mlr.press/v15/ross11a.html}
-
-\bibitem{sinha2023systemlevelviewoutofdistributiondata}
-Sinha, R., Sharma, A., Banerjee, S., Lew, T., Luo, R., Richards, S., Sun, Y., Schmerling, E., Pavone, M.: A System-Level View on Out-of-Distribution Data in Robotics. arXiv:2212.14020 (2023). \url{https://doi.org/10.48550/arXiv.2212.14020}
-
-\bibitem{sjoberg1995nonlinear}
-Sj\"oberg, J., Zhang, Q., Ljung, L., Benveniste, A., Delyon, B., Glorennec, P.-Y., Hjalmarsson, H., Juditsky, A.: Nonlinear black-box modeling in system identification: a unified overview. \emph{Automatica} \textbf{31}, 1691--1724 (1995). \url{https://doi.org/10.1016/0005-1098(95)00120-8}
-
-\bibitem{TangEtAl2025}
-Tang, C., Abbatematteo, B., Hu, J., Chandra, R.,
-Mart\'in-Mart\'in, R., Stone, P.:
-Deep Reinforcement Learning for Robotics: A Survey of Real-World Successes.
-\emph{Annu. Rev. Control Robot. Auton. Syst.} \textbf{8}, 153--188 (2025).
-\url{https://doi.org/10.1146/annurev-control-030323-022510}
-
-\bibitem{TognonPallottino2018}
-Tognon, M., Gabellieri, C., Pallottino, L., Franchi, A.: Aerial Co-Manipulation With Cables: The Role of Internal Force for Equilibria, Stability, and Passivity. \emph{IEEE Robot. Autom. Lett.} \textbf{3}(3), 2577--2583 (2018). \url{https://doi.org/10.1109/LRA.2018.2803811}
-
-\bibitem{VernadeEtAl2026}
-Vernade, C., Eberhard, O., White, M., D\"orfler, F., Szepesv\'ari, C., Krstic, M., Muehlebach, M.: Foundations of Reinforcement Learning and Control: Connections and New Perspectives. arXiv:2608.02433 (2026). \url{https://doi.org/10.48550/arXiv.2608.02433}
-\end{thebibliography}
+\bibliography{sto_references}
 
 
 \end{document}

@@ -272,60 +272,63 @@
     end
     
     %% Part 2: Action Error Recovery Taxonomy (1x3)
-    fig_part2_ae = figure('Name', 'Part 2: Action Error Recovery', 'Position', [100, 100, 1500, 400], 'Visible', 'off');
-    t_ae = tiledlayout(1, 3, 'TileSpacing', 'Compact');
+    fig_part2_ae = figure('Name', 'Part 2: Action Error Recovery', 'Position', [100, 100, 920, 340], 'Visible', 'off', 'Theme', 'light', 'Color', 'w');
+    t_ae = tiledlayout(1, 3, 'TileSpacing', 'Compact', 'Padding', 'Compact');
     
     % Left panel: State Distribution Shattering
     nexttile; hold on; box on;
     histogram(mu_off, 150, 'Normalization', 'pdf', 'DisplayStyle', 'stairs', 'LineWidth', 1.5, 'EdgeColor', [0.6 0.6 0.6]);
     histogram(mu_deploy, 150, 'Normalization', 'pdf', 'DisplayStyle', 'stairs', 'LineWidth', 2.0, 'EdgeColor', 'r');
     histogram(X_opt, 150, 'Normalization', 'pdf', 'DisplayStyle', 'stairs', 'LineWidth', 2.0, 'EdgeColor', 'b');
-    xline(x_ref, 'k--', 'LineWidth', 1.5);
-    title('State Distribution Dispersion');
-    xlabel('State X'); ylabel('Density');
-    legend('\mu_{off} (Offline)', '\mu_{deploy} (Dispersed)', '\mu_* (Online STO)', 'Location', 'northwest');
-    xlim([-2.2, 2.2]); grid on;
+    plot([x_ref, x_ref], [0, 3.0], 'k--', 'LineWidth', 1.5, 'HandleVisibility', 'off');
+    set(gca, 'FontSize', 14.5);
+    title('State Distributions', 'FontSize', 15);
+    xlabel('State X', 'FontSize', 15); ylabel('Density', 'FontSize', 15);
+    legend('\mu_{off}', '\mu_{deploy}', '\mu_*', 'Location', 'northwest', 'FontSize', 14.5);
+    xlim([-2.2, 2.2]); ylim([0, 4.55]); grid on;
     
     % Middle panel: Action Error & Parameter Error Dual Axis
     nexttile; box on;
+    set(gca, 'FontSize', 14.5);
     yyaxis left;
-    plot(1:N_steps_adapt, E_T_opt, '-', 'LineWidth', 2.0, 'DisplayName', 'Parameter Error');
-    ylabel('Parameter Error || \theta_n - \theta_{opt} ||');
-    ylim([0, max(E_T_opt)*1.1]);
+    plot(1:N_steps_adapt, E_T_opt, '-', 'LineWidth', 2.0, 'DisplayName', '$\|\theta_n - \theta_{\rm opt}\|$');
+    ylabel('$\|\theta_n - \theta_{\rm opt}\|$', 'Interpreter', 'latex', 'FontSize', 15);
+    ylim([0, max(E_T_opt)*1.28]);
     yyaxis right;
-    plot(1:N_steps_adapt, Action_Err, '-', 'LineWidth', 2.0, 'Color', [0.8500 0.3250 0.0980], 'DisplayName', 'Compensation error $E_A$');
-    ylabel('$E_A(\theta_n) = \|g(\cdot,\theta_n) - d\|_{L^2(\mu_n)}$', 'Interpreter', 'latex');
-    ylim([0, max(Action_Err)*1.1]);
-    title('Action Error Recovery');
-    legend('Location', 'northeast');
-    xlabel('Adaptation Steps'); grid on;
+    plot(1:N_steps_adapt, Action_Err, '-', 'LineWidth', 2.0, 'Color', [0.8500 0.3250 0.0980], 'DisplayName', '$\mathcal{E}_A(\theta_n)$');
+    ylabel('$\mathcal{E}_A(\theta_n) = \|g(\cdot,\theta_n) - d\|_{L^2(\mu_n)}$', 'Interpreter', 'latex', 'FontSize', 14.5);
+    ylim([0, max(Action_Err)*1.28]);
+    title('Online Recovery', 'Interpreter', 'latex', 'FontSize', 15);
+    legend('Location', 'northeast', 'Interpreter', 'latex', 'FontSize', 14.5);
+    xlabel('Steps $n$', 'Interpreter', 'latex', 'FontSize', 15); grid on;
     
     % Right panel: Drift Return Map
     nexttile; hold on; box on;
-    plot(x_eval, x_eval, ':', 'Color', [0.5 0.5 0.5], 'LineWidth', 1.2, 'DisplayName', 'Stability Boundary (y=x)');
-    plot(x_eval, 0.8*(x_eval-x_ref) + x_ref, 'k--', 'LineWidth', 2.0, 'DisplayName', 'Target Drift');
+    plot(x_eval, x_eval, ':', 'Color', [0.5 0.5 0.5], 'LineWidth', 1.2, 'DisplayName', 'Boundary (y=x)');
+    plot(x_eval, 0.8*(x_eval-x_ref) + x_ref, 'k--', 'LineWidth', 2.0, 'DisplayName', 'Target (0.8x)');
     drift_deploy = A_plant*x_eval + B_true*x_eval.^3 + calc_u_loose(x_eval) - (theta_off'*phi_eval);
-    plot(x_eval, drift_deploy, 'r-', 'LineWidth', 1.5, 'DisplayName', 'Deployed (Dispersed)');
+    plot(x_eval, drift_deploy, 'r-', 'LineWidth', 1.5, 'DisplayName', 'Deployed F_{dep}');
     drift_opt = A_plant*x_eval + B_true*x_eval.^3 + calc_u_loose(x_eval) - (theta_opt_final'*phi_eval);
     plot(x_eval, drift_opt, 'b-', 'LineWidth', 2.0, 'DisplayName', 'Online STO');
-    title('System Dynamics: Drift Return Map');
-    xlabel('State X_n'); ylabel('Expected X_{n+1}');
-    legend('Location', 'northwest');
-    xlim([-2.2, 2.2]); ylim([-2.5, 2.5]); grid on;
+    set(gca, 'FontSize', 14.5);
+    title('Drift Return Map', 'FontSize', 15);
+    xlabel('State X_n', 'FontSize', 15); ylabel('Expected X_{n+1}', 'FontSize', 15);
+    legend('Location', 'northwest', 'FontSize', 14);
+    xlim([-2.2, 2.2]); ylim([-2.5, 3.5]); grid on;
     
     exportgraphics(fig_part2_ae, fullfile(paths.figures, 'fig_part2_action_error_recovery.pdf'), 'ContentType', 'vector');
     
     %% Part 2: Escaping Identifiability Trap via Baseline Gain Matching (Single panel)
-    fig_part2_esc = figure('Name', 'Part 2: Escaping Identifiability Trap', 'Position', [100, 100, 600, 400], 'Visible', 'off');
+    fig_part2_esc = figure('Name', 'Part 2: Escaping Identifiability Trap', 'Position', [100, 100, 520, 350], 'Visible', 'off', 'Theme', 'light', 'Color', 'w');
     hold on; box on;
     histogram(mu_off, 150, 'Normalization', 'pdf', 'DisplayStyle', 'stairs', 'LineWidth', 1.5, 'EdgeColor', [0.75 0.75 0.75]);
     histogram(mu_deploy, 150, 'Normalization', 'pdf', 'DisplayStyle', 'stairs', 'LineWidth', 1.8, 'EdgeColor', [0.85 0.2 0.2], 'LineStyle', ':');
     histogram(mu_off_loose, 150, 'Normalization', 'pdf', 'DisplayStyle', 'stairs', 'LineWidth', 2.8, 'EdgeColor', [0.2 0.2 0.2]);
     histogram(mu_deploy_loose, 150, 'Normalization', 'pdf', 'DisplayStyle', 'stairs', 'LineWidth', 1.4, 'EdgeColor', [0 0.4470 0.7410], 'LineStyle', '--');
-    title('Escaping Weak Excitation via Gain Matching');
-    xlabel('State X'); ylabel('Density');
-    legend('\mu_{off} (Tight, gain = -0.80)', '\mu_{deploy} (Dispersed, gain = -0.25)', '\mu_{off} (Loose, gain = -0.25)', '\mu_{deploy} (Stable, gain = -0.25)', 'Location', 'northwest', 'FontSize', 8.5);
-    xlim([-2.2, 2.2]); grid on;
+    set(gca, 'FontSize', 13);
+    xlabel('State X', 'FontSize', 14); ylabel('Density', 'FontSize', 14);
+    legend('\mu_{off} (-0.80x)', '\mu_{deploy} (-0.25x)', '\mu_{off} (-0.25x, matched)', '\mu_{deploy} (-0.25x, matched)', 'Location', 'northwest', 'FontSize', 12.5);
+    xlim([-2.2, 2.2]); ylim([0, 4.65]); grid on;
     
     exportgraphics(fig_part2_esc, fullfile(paths.figures, 'fig_part2_escaping_trap_offline.pdf'), 'ContentType', 'vector');
     

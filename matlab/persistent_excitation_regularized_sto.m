@@ -143,30 +143,33 @@ if usejava('desktop')
 end
 
 % --- Plot Fig 5: figures/fig_part2_identifiability_trap_pe.pdf ---
-fig2 = figure('Position', [100, 100, 1500, 400], 'Visible', 'off');
-tiledlayout(1, 3, 'TileSpacing', 'Compact');
+fig2 = figure('Position', [100, 100, 910, 340], 'Visible', 'off', 'Theme', 'light', 'Color', 'w');
+tiledlayout(1, 3, 'TileSpacing', 'Compact', 'Padding', 'Compact');
 
 nexttile; hold on; box on;
-histogram(mu_low, 120, 'Normalization', 'pdf', 'DisplayStyle', 'stairs', 'LineWidth', 1.8, 'EdgeColor', 'b', 'DisplayName', '\sigma = 0.10 (Under-excited)');
-histogram(mu_pe, 120, 'Normalization', 'pdf', 'DisplayStyle', 'stairs', 'LineWidth', 1.8, 'EdgeColor', 'r', 'DisplayName', '\sigma = 0.18 (Persistently excited)');
+histogram(mu_low, 120, 'Normalization', 'pdf', 'DisplayStyle', 'stairs', 'LineWidth', 1.8, 'EdgeColor', 'b', 'DisplayName', '\sigma = 0.10');
+histogram(mu_pe, 120, 'Normalization', 'pdf', 'DisplayStyle', 'stairs', 'LineWidth', 1.8, 'EdgeColor', 'r', 'DisplayName', '\sigma = 0.18');
 xline(0, 'k--', 'LineWidth', 1.2, 'HandleVisibility', 'off');
-xlim([-2, 2]); grid on; xlabel('State x'); ylabel('Density \mu_*(x)');
-title('Stationary Physical Measure \mu_*(x)'); legend('Location', 'northwest');
+xlim([-2, 2]); ylim([0, 3.55]); grid on;
+set(gca, 'FontSize', 14.5);
+xlabel('State x', 'FontSize', 15); ylabel('Density \mu_*(x)', 'FontSize', 15);
+title('Stationary Measure \mu_*(x)', 'FontSize', 15); legend('Location', 'northwest', 'FontSize', 14.5);
 
 nexttile; hold on; box on;
-semilogy(1:N_steps, E_low, 'b-', 'LineWidth', 1.8, 'DisplayName', '\sigma = 0.10 (Stalled)');
-semilogy(1:N_steps, E_pe(1, :), 'r-', 'LineWidth', 1.8, 'DisplayName', '\sigma = 0.18 (Convergent)');
-set(gca, 'YScale', 'log'); grid on;
-xlabel('Adaptation Steps (n)'); ylabel('||\theta_n - \theta_{opt}||');
-title('Identifiability Trap vs Persistent Excitation'); legend('Location', 'northeast');
+semilogy(1:N_steps, E_low, 'b-', 'LineWidth', 1.8, 'DisplayName', '\sigma = 0.10 (stalled)');
+semilogy(1:N_steps, E_pe(1, :), 'r-', 'LineWidth', 1.8, 'DisplayName', '\sigma = 0.18 (convergent)');
+set(gca, 'YScale', 'log', 'FontSize', 14.5); ylim([1e-5, 4e1]); grid on;
+xlabel('Steps n', 'FontSize', 15); ylabel('||\theta_n - \theta_{opt}||', 'FontSize', 15);
+title('Weak vs. Persistent Excitation', 'FontSize', 15); legend('Location', 'northeast', 'FontSize', 14.2);
 
 nexttile; hold on; box on;
-plot(x_eval, 0.8*x_eval, 'k--', 'LineWidth', 2.0, 'DisplayName', 'Target Drift (0.8x)');
-plot(x_eval, 0.8*x_eval + 0.15*x_eval.^3 - theta_low'*phi_eval, 'b-', 'LineWidth', 1.8, 'DisplayName', '\sigma = 0.10 Fit');
-plot(x_eval, 0.8*x_eval + 0.15*x_eval.^3 - theta_final_pe(:,1)'*phi_eval, 'r-', 'LineWidth', 1.8, 'DisplayName', '\sigma = 0.18 Fit');
+plot(x_eval, 0.8*x_eval, 'k--', 'LineWidth', 2.0, 'DisplayName', 'Target (0.8x)');
+plot(x_eval, 0.8*x_eval + 0.15*x_eval.^3 - theta_low'*phi_eval, 'b-', 'LineWidth', 1.8, 'DisplayName', '\sigma = 0.10 fit');
+plot(x_eval, 0.8*x_eval + 0.15*x_eval.^3 - theta_final_pe(:,1)'*phi_eval, 'r-', 'LineWidth', 1.8, 'DisplayName', '\sigma = 0.18 fit');
 xlim([-2.2, 2.2]); ylim([-2.5, 2.5]); grid on;
-xlabel('State x_n'); ylabel('Drift F_\theta(x_n)');
-title('Closed-Loop Drift Return Map'); legend('Location', 'northwest');
+set(gca, 'FontSize', 14.5);
+xlabel('State x_n', 'FontSize', 15); ylabel('Drift F_\theta(x_n)', 'FontSize', 15);
+title('Closed-Loop Return Map', 'FontSize', 15); legend('Location', 'southeast', 'FontSize', 14.5);
 
 exportgraphics(fig2, fullfile(paths.figures, 'fig_part2_identifiability_trap_pe.pdf'), 'ContentType', 'vector');
 

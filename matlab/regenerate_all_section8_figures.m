@@ -56,35 +56,42 @@ function regenerate_all_section8_figures()
     if ~isfield(d1, 'theta_low')
         rng(42); N = 100000; X_low = zeros(1, N); theta_low = [-0.25; 0.45; 0; 0];
         for n = 1:d1.N_steps
-            noise = 0.10 * randn(1, N); phi = [ones(1, N); X_low; X_low.^2; X_low.^3];
-            X_next = reflect(0.80*X_low + 0.15*X_low.^3 - theta_low'*phi + noise);
-            G = (phi * (-(X_next - 0.8*X_low))') / N;
+            noise = 0.10 * randn(1, N);
+            X2 = X_low .* X_low; X3 = X2 .* X_low;
+            u_low = theta_low(1) + theta_low(2)*X_low + theta_low(3)*X2 + theta_low(4)*X3;
+            X_next = reflect(0.80*X_low + 0.15*X3 - u_low + noise);
+            err_bp = -(X_next - 0.8*X_low);
+            G = [sum(err_bp); X_low*err_bp'; X2*err_bp'; X3*err_bp'] / N;
             theta_low = theta_low - 0.10 * G; X_low = X_next;
         end
+        fprintf('  Computed theta_low = [%.5e, %.5f, %.5e, %.5f]\n', theta_low);
     else
         theta_low = d1.theta_low;
     end
-    fig5 = figure('Position', [100, 100, 1500, 400], 'Visible', 'off');
-    tiledlayout(1, 3, 'TileSpacing', 'Compact');
+    fig5 = figure('Position', [100, 100, 910, 340], 'Visible', 'off', 'Theme', 'light', 'Color', 'w');
+    tiledlayout(1, 3, 'TileSpacing', 'Compact', 'Padding', 'Compact');
     nexttile; hold on; box on;
-    histogram(d1.mu_low, 120, 'Normalization', 'pdf', 'DisplayStyle', 'stairs', 'LineWidth', 1.8, 'EdgeColor', 'b', 'DisplayName', '\sigma = 0.10 (Under-excited)');
-    histogram(d1.mu_pe, 120, 'Normalization', 'pdf', 'DisplayStyle', 'stairs', 'LineWidth', 1.8, 'EdgeColor', 'r', 'DisplayName', '\sigma = 0.18 (Persistently excited)');
+    histogram(d1.mu_low, 120, 'Normalization', 'pdf', 'DisplayStyle', 'stairs', 'LineWidth', 1.8, 'EdgeColor', 'b', 'DisplayName', '\sigma = 0.10');
+    histogram(d1.mu_pe, 120, 'Normalization', 'pdf', 'DisplayStyle', 'stairs', 'LineWidth', 1.8, 'EdgeColor', 'r', 'DisplayName', '\sigma = 0.18');
     xline(0, 'k--', 'LineWidth', 1.2, 'HandleVisibility', 'off');
-    xlim([-2, 2]); grid on; xlabel('State x'); ylabel('Density \mu_*(x)');
-    title('Stationary Physical Measure \mu_*(x)'); legend('Location', 'northwest');
+    xlim([-2, 2]); ylim([0, 3.55]); grid on;
+    set(gca, 'FontSize', 14.5);
+    xlabel('State x', 'FontSize', 15); ylabel('Density \mu_*(x)', 'FontSize', 15);
+    title('Stationary Measure \mu_*(x)', 'FontSize', 15); legend('Location', 'northwest', 'FontSize', 14.5);
     nexttile; hold on; box on;
-    semilogy(1:d1.N_steps, d1.E_low, 'b-', 'LineWidth', 1.8, 'DisplayName', '\sigma = 0.10 (Stalled)');
-    semilogy(1:d1.N_steps, d1.E_pe(1, :), 'r-', 'LineWidth', 1.8, 'DisplayName', '\sigma = 0.18 (Convergent)');
-    set(gca, 'YScale', 'log'); grid on;
-    xlabel('Adaptation Steps (n)'); ylabel('||\theta_n - \theta_{opt}||');
-    title('Weak Excitation vs Persistent Excitation'); legend('Location', 'northeast');
+    semilogy(1:d1.N_steps, d1.E_low, 'b-', 'LineWidth', 1.8, 'DisplayName', '\sigma = 0.10 (stalled)');
+    semilogy(1:d1.N_steps, d1.E_pe(1, :), 'r-', 'LineWidth', 1.8, 'DisplayName', '\sigma = 0.18 (convergent)');
+    set(gca, 'YScale', 'log', 'FontSize', 14.5); ylim([1e-5, 4e1]); grid on;
+    xlabel('Steps n', 'FontSize', 15); ylabel('||\theta_n - \theta_{opt}||', 'FontSize', 15);
+    title('Weak vs. Persistent Excitation', 'FontSize', 15); legend('Location', 'northeast', 'FontSize', 14.2);
     nexttile; hold on; box on;
-    plot(x_eval, 0.8*x_eval, 'k--', 'LineWidth', 2.0, 'DisplayName', 'Target Drift (0.8x)');
-    plot(x_eval, 0.8*x_eval + 0.15*x_eval.^3 - theta_low'*phi_eval, 'b-', 'LineWidth', 1.8, 'DisplayName', '\sigma = 0.10 Fit');
-    plot(x_eval, 0.8*x_eval + 0.15*x_eval.^3 - d1.theta_final_pe(:,1)'*phi_eval, 'r-', 'LineWidth', 1.8, 'DisplayName', '\sigma = 0.18 Fit');
+    plot(x_eval, 0.8*x_eval, 'k--', 'LineWidth', 2.0, 'DisplayName', 'Target (0.8x)');
+    plot(x_eval, 0.8*x_eval + 0.15*x_eval.^3 - theta_low'*phi_eval, 'b-', 'LineWidth', 1.8, 'DisplayName', '\sigma = 0.10 fit');
+    plot(x_eval, 0.8*x_eval + 0.15*x_eval.^3 - d1.theta_final_pe(:,1)'*phi_eval, 'r-', 'LineWidth', 1.8, 'DisplayName', '\sigma = 0.18 fit');
     xlim([-2.2, 2.2]); ylim([-2.5, 2.5]); grid on;
-    xlabel('State x_n'); ylabel('Drift F_\theta(x_n)');
-    title('Closed-Loop Drift Return Map'); legend('Location', 'northwest');
+    set(gca, 'FontSize', 14.5);
+    xlabel('State x_n', 'FontSize', 15); ylabel('Drift F_\theta(x_n)', 'FontSize', 15);
+    title('Closed-Loop Return Map', 'FontSize', 15); legend('Location', 'southeast', 'FontSize', 14.5);
     exportgraphics(fig5, fullfile(paths.figures, 'fig_part2_identifiability_trap_pe.pdf'), 'ContentType', 'vector');
     close(fig5);
 
@@ -92,93 +99,103 @@ function regenerate_all_section8_figures()
     fprintf('Regenerating Figs 6 & 7 (from data_validate_theoretical.mat)...\n');
     dv = load(fullfile(paths.data, 'data_validate_theoretical.mat'));
     N_steps_adapt = length(dv.E_T_opt);
-    fig6 = figure('Position', [100, 100, 1500, 400], 'Visible', 'off');
-    tiledlayout(1, 3, 'TileSpacing', 'Compact');
+    fig6 = figure('Position', [100, 100, 920, 340], 'Visible', 'off', 'Theme', 'light', 'Color', 'w');
+    tiledlayout(1, 3, 'TileSpacing', 'Compact', 'Padding', 'Compact');
     nexttile; hold on; box on;
     histogram(dv.mu_off, 150, 'Normalization', 'pdf', 'DisplayStyle', 'stairs', 'LineWidth', 1.5, 'EdgeColor', [0.6 0.6 0.6]);
     histogram(dv.mu_deploy, 150, 'Normalization', 'pdf', 'DisplayStyle', 'stairs', 'LineWidth', 2.0, 'EdgeColor', 'r');
     histogram(dv.X_opt, 150, 'Normalization', 'pdf', 'DisplayStyle', 'stairs', 'LineWidth', 2.0, 'EdgeColor', 'b');
-    xline(dv.x_ref, 'k--', 'LineWidth', 1.5);
-    title('State Distribution Dispersion');
-    xlabel('State X'); ylabel('Density');
-    legend('\mu_{off} (Offline)', '\mu_{deploy} (Dispersed)', '\mu_* (Online STO)', 'Location', 'northwest');
-    xlim([-2.2, 2.2]); grid on;
+    plot([dv.x_ref, dv.x_ref], [0, 3.0], 'k--', 'LineWidth', 1.5, 'HandleVisibility', 'off');
+    set(gca, 'FontSize', 14.5);
+    title('State Distributions', 'FontSize', 15);
+    xlabel('State X', 'FontSize', 15); ylabel('Density', 'FontSize', 15);
+    legend('\mu_{off}', '\mu_{deploy}', '\mu_*', 'Location', 'northwest', 'FontSize', 14.5);
+    xlim([-2.2, 2.2]); ylim([0, 4.55]); grid on;
 
     nexttile; box on;
+    set(gca, 'FontSize', 14.5);
     yyaxis left;
-    plot(1:N_steps_adapt, dv.E_T_opt, '-', 'LineWidth', 2.0, 'DisplayName', 'Parameter Error $\|\theta_n - \theta_{\rm opt}\|$');
-    ylabel('Parameter Error $\|\theta_n - \theta_{\rm opt}\|$', 'Interpreter', 'latex');
-    ylim([0, max(dv.E_T_opt)*1.1]);
+    plot(1:N_steps_adapt, dv.E_T_opt, '-', 'LineWidth', 2.0, 'DisplayName', '$\|\theta_n - \theta_{\rm opt}\|$');
+    ylabel('$\|\theta_n - \theta_{\rm opt}\|$', 'Interpreter', 'latex', 'FontSize', 15);
+    ylim([0, max(dv.E_T_opt)*1.28]);
     yyaxis right;
-    plot(1:N_steps_adapt, dv.Action_Err, '-', 'LineWidth', 2.0, 'Color', [0.8500 0.3250 0.0980], 'DisplayName', 'Compensation error $\mathcal{E}_A(\theta_n)$');
-    ylabel('Compensation Error $\mathcal{E}_A(\theta_n) = \|g(\cdot,\theta_n) - d\|_{L^2(\mu_n)}$', 'Interpreter', 'latex');
-    ylim([0, max(dv.Action_Err)*1.1]);
-    title('Online Recovery from Deployment Mismatch', 'Interpreter', 'latex');
-    legend('Location', 'northeast', 'Interpreter', 'latex');
-    xlabel('Adaptation Steps ($n$)', 'Interpreter', 'latex'); grid on;
+    plot(1:N_steps_adapt, dv.Action_Err, '-', 'LineWidth', 2.0, 'Color', [0.8500 0.3250 0.0980], 'DisplayName', '$\mathcal{E}_A(\theta_n)$');
+    ylabel('$\mathcal{E}_A(\theta_n) = \|g(\cdot,\theta_n) - d\|_{L^2(\mu_n)}$', 'Interpreter', 'latex', 'FontSize', 14.5);
+    ylim([0, max(dv.Action_Err)*1.28]);
+    title('Online Recovery', 'Interpreter', 'latex', 'FontSize', 15);
+    legend('Location', 'northeast', 'Interpreter', 'latex', 'FontSize', 14.5);
+    xlabel('Steps $n$', 'Interpreter', 'latex', 'FontSize', 15); grid on;
 
     nexttile; hold on; box on;
-    plot(x_eval, x_eval, ':', 'Color', [0.5 0.5 0.5], 'LineWidth', 1.2, 'DisplayName', 'Stability Boundary (y=x)');
-    plot(x_eval, 0.8*(x_eval-dv.x_ref) + dv.x_ref, 'k--', 'LineWidth', 2.0, 'DisplayName', 'Target Drift');
+    plot(x_eval, x_eval, ':', 'Color', [0.5 0.5 0.5], 'LineWidth', 1.2, 'DisplayName', 'Boundary (y=x)');
+    plot(x_eval, 0.8*(x_eval-dv.x_ref) + dv.x_ref, 'k--', 'LineWidth', 2.0, 'DisplayName', 'Target (0.8x)');
     drift_deploy = 0.80*x_eval + 0.15*x_eval.^3 - (dv.theta_off'*phi_eval);
-    plot(x_eval, drift_deploy, 'r-', 'LineWidth', 1.5, 'DisplayName', 'Deployed (Dispersed)');
+    plot(x_eval, drift_deploy, 'r-', 'LineWidth', 1.5, 'DisplayName', 'Deployed F_{dep}');
     drift_opt = 0.80*x_eval + 0.15*x_eval.^3 - (dv.theta_opt_final'*phi_eval);
     plot(x_eval, drift_opt, 'b-', 'LineWidth', 2.0, 'DisplayName', 'Online STO');
-    title('System Dynamics: Drift Return Map');
-    xlabel('State X_n'); ylabel('Expected X_{n+1}');
-    legend('Location', 'northwest');
-    xlim([-2.2, 2.2]); ylim([-2.5, 2.5]); grid on;
+    set(gca, 'FontSize', 14.5);
+    title('Drift Return Map', 'FontSize', 15);
+    xlabel('State X_n', 'FontSize', 15); ylabel('Expected X_{n+1}', 'FontSize', 15);
+    legend('Location', 'northwest', 'FontSize', 14);
+    xlim([-2.2, 2.2]); ylim([-2.5, 3.5]); grid on;
     exportgraphics(fig6, fullfile(paths.figures, 'fig_part2_action_error_recovery.pdf'), 'ContentType', 'vector');
     close(fig6);
 
-    fig7 = figure('Position', [100, 100, 600, 400], 'Visible', 'off');
+    fig7 = figure('Position', [100, 100, 520, 350], 'Visible', 'off', 'Theme', 'light', 'Color', 'w');
     hold on; box on;
     histogram(dv.mu_off, 150, 'Normalization', 'pdf', 'DisplayStyle', 'stairs', 'LineWidth', 1.5, 'EdgeColor', [0.75 0.75 0.75]);
     histogram(dv.mu_deploy, 150, 'Normalization', 'pdf', 'DisplayStyle', 'stairs', 'LineWidth', 1.8, 'EdgeColor', [0.85 0.2 0.2], 'LineStyle', ':');
     histogram(dv.mu_off_loose, 150, 'Normalization', 'pdf', 'DisplayStyle', 'stairs', 'LineWidth', 2.8, 'EdgeColor', [0.2 0.2 0.2]);
     histogram(dv.mu_deploy_loose, 150, 'Normalization', 'pdf', 'DisplayStyle', 'stairs', 'LineWidth', 1.4, 'EdgeColor', [0 0.4470 0.7410], 'LineStyle', '--');
-    title('Eliminating Deployment Mismatch via Gain Matching');
-    xlabel('State X'); ylabel('Density');
-    legend('\mu_{off} (Tight, gain = -0.80)', '\mu_{deploy} (Dispersed, gain = -0.25)', '\mu_{off} (Loose, gain = -0.25)', '\mu_{deploy} (Stable, gain = -0.25)', 'Location', 'northwest', 'FontSize', 8.5);
-    xlim([-2.2, 2.2]); grid on;
+    set(gca, 'FontSize', 13);
+    xlabel('State X', 'FontSize', 14); ylabel('Density', 'FontSize', 14);
+    legend('\mu_{off} (-0.80x)', '\mu_{deploy} (-0.25x)', '\mu_{off} (-0.25x, matched)', '\mu_{deploy} (-0.25x, matched)', 'Location', 'northwest', 'FontSize', 12.5);
+    xlim([-2.2, 2.2]); ylim([0, 4.65]); grid on;
     exportgraphics(fig7, fullfile(paths.figures, 'fig_part2_escaping_trap_offline.pdf'), 'ContentType', 'vector');
     close(fig7);
 
     %% 3. FIGURES 8 & 9 (Section 8.3.3): What happens when \delta crosses the linear stability threshold \delta_c \approx 2.00?
     fprintf('Regenerating Figs 8 & 9 (from data_bifurcation_sweep.mat)...\n');
     db = load(fullfile(paths.data, 'data_bifurcation_sweep.mat'));
-    fig8 = figure('Position', [100, 100, 650, 420], 'Visible', 'off');
+    fig8 = figure('Position', [100, 100, 520, 350], 'Visible', 'off', 'Theme', 'light', 'Color', 'w');
     hold on; box on;
-    scatter(db.bifurcation_data_delta, db.bifurcation_data_state, 1, 'k', '.', 'HandleVisibility', 'off');
-    xline(db.delta_stable, 'g--', 'LineWidth', 1.5, 'DisplayName', sprintf('\\delta = %.2f (Damped alternating)', db.delta_stable));
+    raster_scatter_layer(db.bifurcation_data_delta, db.bifurcation_data_state, [1.50, 2.25], [-2.2, 2.2]);
+    xline(db.delta_stable, 'g--', 'LineWidth', 1.5, 'DisplayName', sprintf('\\delta = %.2f (Damped)', db.delta_stable));
     xline(db.delta_chaos, 'r--', 'LineWidth', 1.5, 'DisplayName', sprintf('\\delta = %.2f (Dispersed)', db.delta_chaos));
-    xline(2.000, 'm:', 'LineWidth', 1.5, 'DisplayName', ['Theoretical \delta_c = 2/\lambda_{max}(H_*) ' char(8776) ' 2.000']);
-    yline(db.x_ref, 'b--', 'LineWidth', 1.5, 'DisplayName', 'Target Setpoint x_{ref} = 0');
-    title('Bifurcation Diagram: Physical State X vs Learning Rate \delta', 'Interpreter', 'tex');
-    xlabel('Learning Rate \delta'); ylabel('Asymptotic Physical State X');
-    legend('Location', 'southwest'); ylim([-2.2, 2.2]); xlim([1.50, 2.25]); grid on;
+    xline(2.000, 'm:', 'LineWidth', 1.5, 'DisplayName', ['\delta_c = 2/\lambda_{max}(H_*) ' char(8776) ' 2.000']);
+    yline(db.x_ref, 'b--', 'LineWidth', 1.5, 'DisplayName', 'Setpoint x_{ref} = 0');
+    set(gca, 'FontSize', 13.5);
+    xlabel('Learning Rate \delta', 'FontSize', 14.5); ylabel('Asymptotic State X', 'FontSize', 14.5);
+    legend('Location', 'southwest', 'FontSize', 13); ylim([-2.2, 2.2]); xlim([1.50, 2.25]); grid on;
     exportgraphics(fig8, fullfile(paths.figures, 'fig_part2_bifurcation_diagram.pdf'), 'ContentType', 'vector');
     close(fig8);
 
-    fig9 = figure('Position', [100, 100, 1100, 420], 'Visible', 'off');
-    tiledlayout(1, 2, 'TileSpacing', 'Compact');
+    fig9 = figure('Position', [100, 100, 820, 340], 'Visible', 'off', 'Theme', 'light', 'Color', 'w');
+    t_den = tiledlayout(1, 2, 'TileSpacing', 'Compact', 'Padding', 'Compact');
     n_c = 256;
     colormap_array = [linspace(0, 1, n_c)', zeros(n_c, 1), zeros(n_c, 1)];
     colormap_array(128:end, 2) = linspace(0, 1, 129)';
     colormap_array(192:end, 3) = linspace(0, 1, 65)';
     c_max = max(max(db.P_den_stable(:).^0.1), max(db.P_den_chaos(:).^0.1));
+    dy_den = 4.0 / size(db.P_den_stable, 1);
+    rgb_stable = density_to_rgb(db.P_den_stable.^0.1, c_max, colormap_array);
+    rgb_chaos  = density_to_rgb(db.P_den_chaos.^0.1, c_max, colormap_array);
     nexttile;
-    imagesc([1, db.N_steps_adapt], [-2, 2], db.P_den_stable.^0.1);
-    colormap(gca, colormap_array); set(gca, 'YDir', 'normal'); clim([0, c_max]); colorbar;
+    image('XData', [1, db.N_steps_adapt], 'YData', [-2 + 0.5*dy_den, 2 - 0.5*dy_den], 'CData', rgb_stable);
+    colormap(gca, colormap_array); set(gca, 'YDir', 'normal', 'FontSize', 13.5); clim([0, c_max]);
+    xlim([1, db.N_steps_adapt]); ylim([-2, 2]);
     yline(0, '--w', 'LineWidth', 1.2);
-    title(sprintf('Damped Alternating Concentration (\\delta = %.2f)', db.delta_stable));
-    xlabel('Adaptation Steps (n)'); ylabel('State X');
+    title(sprintf('Damped Alternating (\\delta = %.2f)', db.delta_stable), 'FontSize', 14);
+    xlabel('Adaptation Steps n', 'FontSize', 14); ylabel('State X', 'FontSize', 14);
     nexttile;
-    imagesc([1, db.N_steps_adapt], [-2, 2], db.P_den_chaos.^0.1);
-    colormap(gca, colormap_array); set(gca, 'YDir', 'normal'); clim([0, c_max]); colorbar;
+    image('XData', [1, db.N_steps_adapt], 'YData', [-2 + 0.5*dy_den, 2 - 0.5*dy_den], 'CData', rgb_chaos);
+    colormap(gca, colormap_array); set(gca, 'YDir', 'normal', 'FontSize', 13.5); clim([0, c_max]);
+    xlim([1, db.N_steps_adapt]); ylim([-2, 2]);
     yline(0, '--w', 'LineWidth', 1.2);
-    title(sprintf('Density Dispersion (\\delta = %.2f)', db.delta_chaos));
-    xlabel('Adaptation Steps (n)'); ylabel('State X');
+    title(sprintf('Density Dispersion (\\delta = %.2f)', db.delta_chaos), 'FontSize', 14);
+    xlabel('Adaptation Steps n', 'FontSize', 14); ylabel('State X', 'FontSize', 14);
+    cb = colorbar; cb.Layout.Tile = 'east'; cb.FontSize = 13.5;
+    cb.Label.String = '(PDF)^{0.1}'; cb.Label.FontSize = 14.5;
     exportgraphics(fig9, fullfile(paths.figures, 'fig_part2_density_shattering.pdf'), 'ContentType', 'vector');
     close(fig9);
 
@@ -226,54 +243,71 @@ function regenerate_all_section8_figures()
         rate_H_ev = min(eig(H_lr([1,3],[1,3]))); rate_J_ev = min(eig(J_lr([1,3],[1,3])));
     end
 
-    fig4 = figure('Position', [100, 100, 1450, 420], 'Visible', 'off');
-    tiledlayout(1, 3, 'TileSpacing', 'Compact');
+    fig4 = figure('Position', [100, 100, 960, 350], 'Visible', 'off', 'Theme', 'light', 'Color', 'w');
+    tiledlayout(1, 3, 'TileSpacing', 'Compact', 'Padding', 'Compact');
     nexttile; hold on; box on;
     steps_vec = 0:(N_steps_lr - 1);
-    rate_H_odd = H_lr(2, 2); rate_J_odd = J_lr(2, 2);
-    semilogy(steps_vec, norm(dtheta_odd_0) * exp(-delta_lr * rate_H_odd * steps_vec), ...
-        'r--', 'LineWidth', 2.0, 'DisplayName', sprintf('Frozen Hessian $H_*$ ($\\lambda = %.3f$)', rate_H_odd));
-    semilogy(steps_vec, norm(dtheta_odd_0) * exp(-delta_lr * rate_J_odd * steps_vec), ...
-        'k-', 'LineWidth', 2.2, 'DisplayName', sprintf('Full $D\\overline{G}(\\theta_*) = H_* + C_*R_*B_*$ ($\\lambda = %.3f$)', rate_J_odd));
-    semilogy(steps_vec, err_ulam_odd, 'b-.', 'LineWidth', 1.8, 'DisplayName', 'Deterministic discretized STO orbit $\Phi_\delta(\mu_n,\theta_n)$');
+    semilogy(steps_vec, norm(dtheta_odd_0) * ((1.0 - delta_lr * rate_H_odd) .^ steps_vec), ...
+        'r--', 'LineWidth', 2.0, 'DisplayName', sprintf('Frozen (%.4f)', rate_H_odd));
+    semilogy(steps_vec, norm(dtheta_odd_0) * ((1.0 - delta_lr * rate_J_odd) .^ steps_vec), ...
+        'k-', 'LineWidth', 2.2, 'DisplayName', sprintf('Full (%.4f)', rate_J_odd));
+    semilogy(steps_vec, err_ulam_odd, 'b-.', 'LineWidth', 1.8, 'DisplayName', 'Ulam $\Phi_\delta$');
     semilogy(steps_vec, err_part_odd, 'Color', [0.0 0.65 0.3], 'LineStyle', ':', 'LineWidth', 1.8, ...
-        'DisplayName', 'Particle Ensemble ($N = 10^5$)');
-    set(gca, 'YScale', 'log'); grid on;
-    xlabel('Adaptation Steps $n$ [-]', 'Interpreter', 'latex');
-    ylabel('Parameter Error $\|\theta_n - \theta_*\|$ [-]', 'Interpreter', 'latex');
-    title('(a) Linear Response Speedup: Odd Mode ($\psi_2(x) = x$)', 'Interpreter', 'latex');
-    legend('Location', 'northeast', 'FontSize', 8.5, 'Interpreter', 'latex');
-    ylim([1e-4, 2e-1]); xlim([0, N_steps_lr]);
+        'DisplayName', 'Particle ($10^5$)');
+    set(gca, 'YScale', 'log', 'FontSize', 14); grid on;
+    xlabel('Steps $n$', 'Interpreter', 'latex', 'FontSize', 15);
+    ylabel('Error $\|\theta_n - \theta_*\|$', 'Interpreter', 'latex', 'FontSize', 15);
+    title('(a) Odd Mode ($\psi_2=x$)', 'Interpreter', 'latex', 'FontSize', 14.5);
+    legend('Location', 'northeast', 'FontSize', 14, 'Interpreter', 'latex');
+    ylim([1e-4, 8e1]); xlim([0, N_steps_lr]);
 
     nexttile; hold on; box on;
-    rate_H_ev = min(eig(H_lr([1,3],[1,3]))); rate_J_ev = min(eig(J_lr([1,3],[1,3])));
-    semilogy(steps_vec, norm(v_slow_even) * exp(-delta_lr * rate_H_ev * steps_vec), ...
-        'r--', 'LineWidth', 2.0, 'DisplayName', sprintf('Frozen Hessian $\\lambda_{\\min}(H_{\\rm even}) = %.3f$', rate_H_ev));
-    semilogy(steps_vec, norm(v_slow_even) * exp(-delta_lr * rate_J_ev * steps_vec), ...
-        'k-', 'LineWidth', 2.2, 'DisplayName', sprintf('Full $\\lambda_{\\min}(H_{\\rm even}+C_*R_*B_*) = %.3f$', rate_J_ev));
-    semilogy(steps_vec, err_ulam_even, 'b-.', 'LineWidth', 1.8, 'DisplayName', 'Deterministic discretized STO orbit $\Phi_\delta(\mu_n,\theta_n)$');
-    set(gca, 'YScale', 'log'); grid on;
-    xlabel('Adaptation Steps $n$ [-]', 'Interpreter', 'latex');
-    ylabel('Parameter Error $\|\theta_n - \theta_*\|$ [-]', 'Interpreter', 'latex');
-    title('(b) Linear Response Speedup: Even Mode ($\psi_{1,3} = 1, x^2$)', 'Interpreter', 'latex');
-    legend('Location', 'northeast', 'FontSize', 8.5, 'Interpreter', 'latex');
-    ylim([2e-3, 1.2e-1]); xlim([0, N_steps_lr]);
+    semilogy(steps_vec, norm(v_slow_even) * ((1.0 - delta_lr * rate_H_ev) .^ steps_vec), ...
+        'r--', 'LineWidth', 2.0, 'DisplayName', sprintf('Frozen (%.4f)', rate_H_ev));
+    semilogy(steps_vec, norm(v_slow_even) * ((1.0 - delta_lr * rate_J_ev) .^ steps_vec), ...
+        'k-', 'LineWidth', 2.2, 'DisplayName', sprintf('Full (%.4f)', rate_J_ev));
+    semilogy(steps_vec, err_ulam_even, 'b-.', 'LineWidth', 1.8, 'DisplayName', 'Ulam $\Phi_\delta$');
+    set(gca, 'YScale', 'log', 'FontSize', 14); grid on;
+    xlabel('Steps $n$', 'Interpreter', 'latex', 'FontSize', 15);
+    title('(b) Even Mode ($\psi_{1,3}=1,x^2$)', 'Interpreter', 'latex', 'FontSize', 14.5);
+    legend('Location', 'northeast', 'FontSize', 14, 'Interpreter', 'latex');
+    ylim([2e-3, 3.0]); xlim([0, N_steps_lr]);
 
     nexttile; hold on; box on;
+    set(gca, 'FontSize', 14);
     yyaxis left;
-    plot(x_grid, mu_star_lr / dx, 'b-', 'LineWidth', 1.8, 'DisplayName', 'Stationary Density $\mu_{\theta_*}(x)$');
-    ylabel('Probability Density $\mu_{\theta_*}(x)$ [$x^{-1}$]', 'Interpreter', 'latex');
+    plot(x_grid, mu_star_lr / dx, 'b-', 'LineWidth', 1.8, 'DisplayName', '$\mu_{\theta_*}(x)$');
+    ylabel('$\mu_{\theta_*}(x)$ [$x^{-1}$]', 'Interpreter', 'latex', 'FontSize', 15);
+    ylim([-0.05, 2.30]);
     yyaxis right;
-    plot(x_grid, dmu_dtheta1 / dx, 'r-', 'LineWidth', 1.8, 'DisplayName', 'Linear Response $D_{\theta_1}\mu_{\theta_*}(x)$');
-    yline(0, 'k:', 'LineWidth', 1.0, 'HandleVisibility', 'off');
-    ylabel('Sensitivity $[R_* B_* e_2](x)$ [$x^{-1}$]', 'Interpreter', 'latex');
-    xlabel('Physical State $x$ [-]', 'Interpreter', 'latex');
-    title('(c) Stationary Density \& Linear Response $R_*B_*$', 'Interpreter', 'latex');
-    legend('Location', 'northwest', 'FontSize', 8.5, 'Interpreter', 'latex');
+    plot(x_grid, dmu_dtheta1 / dx, 'r-', 'LineWidth', 1.8, 'DisplayName', '$D_{\theta_1}\mu_{\theta_*}(x)$');
+    yline(0, 'k:', 'LineWidth', 1.2, 'HandleVisibility', 'off');
+    ylabel('$[R_* B_* e_2](x)$ [$x^{-1}$]', 'Interpreter', 'latex', 'FontSize', 15);
+    ylim([-0.95, 4.55]);
+    xlabel('State $x$', 'Interpreter', 'latex', 'FontSize', 15);
+    title('(c) Density \& $R_*B_*$', 'Interpreter', 'latex', 'FontSize', 14.5);
+    legend('Location', 'northeast', 'NumColumns', 1, 'FontSize', 14, 'Interpreter', 'latex');
     xlim([-2, 2]); grid on;
-    exportgraphics(fig4, fullfile(paths.figures, 'fig_linear_response_contribution.pdf'), 'ContentType', 'vector');
-    close(fig4);
+    % Keep Python plot_fig4.py as canonical renderer when matplotlib/scipy are available, else export MATLAB version
+    if isfile(fullfile(paths.python, 'plot_fig4.py'))
+        [py_s, ~] = system('python -c "import matplotlib, scipy"');
+        if py_s == 0
+            close(fig4);
+            system(sprintf('python "%s"', fullfile(paths.python, 'plot_fig4.py')));
+        else
+            exportgraphics(fig4, fullfile(paths.figures, 'fig_linear_response_contribution.pdf'), 'ContentType', 'vector');
+            close(fig4);
+        end
+    else
+        exportgraphics(fig4, fullfile(paths.figures, 'fig_linear_response_contribution.pdf'), 'ContentType', 'vector');
+        close(fig4);
+    end
     fprintf('All Section 8 figures successfully regenerated!\n');
+end
+
+function rgb = density_to_rgb(A, c_max, cmap)
+    idx = round(min(max(A / c_max, 0), 1) * (size(cmap, 1) - 1)) + 1;
+    rgb = uint8(255 * reshape(cmap(idx(:), :), [size(A, 1), size(A, 2), 3]));
 end
 
 function x = reflect(x), x = abs(mod(x - 2.0, 8.0) - 4.0) - 2.0; end

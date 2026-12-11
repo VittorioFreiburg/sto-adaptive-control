@@ -81,51 +81,53 @@ function fig_linear_response_contribution()
     fprintf('  Saved data_fig4_linear_response.mat\n');
 
     % Render Figure 4
-    fig4 = figure('Position', [100, 100, 1450, 420]);
-    tiledlayout(1, 3, 'TileSpacing', 'Compact');
+    fig4 = figure('Position', [100, 100, 960, 350], 'Visible', 'off', 'Theme', 'light', 'Color', 'w');
+    tiledlayout(1, 3, 'TileSpacing', 'Compact', 'Padding', 'Compact');
 
     % Panel (a): Odd Mode
     nexttile; hold on; box on;
-    semilogy(steps_vec, norm(dtheta_odd_0) * exp(-delta_lr * rate_H_odd * steps_vec), ...
-        'r--', 'LineWidth', 2.0, 'DisplayName', sprintf('Frozen Hessian $H_*$ ($\\lambda = %.3f$)', rate_H_odd));
-    semilogy(steps_vec, norm(dtheta_odd_0) * exp(-delta_lr * rate_J_odd * steps_vec), ...
-        'k-', 'LineWidth', 2.2, 'DisplayName', sprintf('Full $D\\overline{G}(\\theta_*) = H_* + C_*R_*B_*$ ($\\lambda = %.3f$)', rate_J_odd));
-    semilogy(steps_vec, err_ulam_odd, 'b-.', 'LineWidth', 1.8, 'DisplayName', 'Deterministic discretized STO orbit $\Phi_\delta(\mu_n,\theta_n)$');
+    semilogy(steps_vec, norm(dtheta_odd_0) * ((1.0 - delta_lr * rate_H_odd) .^ steps_vec), ...
+        'r--', 'LineWidth', 2.0, 'DisplayName', sprintf('Frozen (%.4f)', rate_H_odd));
+    semilogy(steps_vec, norm(dtheta_odd_0) * ((1.0 - delta_lr * rate_J_odd) .^ steps_vec), ...
+        'k-', 'LineWidth', 2.2, 'DisplayName', sprintf('Full (%.4f)', rate_J_odd));
+    semilogy(steps_vec, err_ulam_odd, 'b-.', 'LineWidth', 1.8, 'DisplayName', 'Ulam $\Phi_\delta$');
     semilogy(steps_vec, err_part_odd, 'Color', [0.0 0.65 0.3], 'LineStyle', ':', 'LineWidth', 1.8, ...
-        'DisplayName', 'Particle Ensemble ($N = 10^5$)');
-    set(gca, 'YScale', 'log'); grid on;
-    xlabel('Adaptation Steps $n$ [-]', 'Interpreter', 'latex');
-    ylabel('Parameter Error $\|\theta_n - \theta_*\|$ [-]', 'Interpreter', 'latex');
-    title('(a) Linear Response Speedup: Odd Mode ($\psi_2(x) = x$)', 'Interpreter', 'latex');
-    legend('Location', 'northeast', 'FontSize', 8.5, 'Interpreter', 'latex');
-    ylim([1e-4, 2e-1]); xlim([0, N_steps_lr]);
+        'DisplayName', 'Particle ($10^5$)');
+    set(gca, 'YScale', 'log', 'FontSize', 14); grid on;
+    xlabel('Steps $n$', 'Interpreter', 'latex', 'FontSize', 15);
+    ylabel('Error $\|\theta_n - \theta_*\|$', 'Interpreter', 'latex', 'FontSize', 15);
+    title('(a) Odd Mode ($\psi_2=x$)', 'Interpreter', 'latex', 'FontSize', 14.5);
+    legend('Location', 'northeast', 'FontSize', 14, 'Interpreter', 'latex');
+    ylim([1e-4, 8e1]); xlim([0, N_steps_lr]);
 
     % Panel (b): Even Mode
     nexttile; hold on; box on;
-    semilogy(steps_vec, norm(v_slow_even) * exp(-delta_lr * rate_H_ev * steps_vec), ...
-        'r--', 'LineWidth', 2.0, 'DisplayName', sprintf('Frozen Hessian $\\lambda_{\\min}(H_{\\rm even}) = %.3f$', rate_H_ev));
-    semilogy(steps_vec, norm(v_slow_even) * exp(-delta_lr * rate_J_ev * steps_vec), ...
-        'k-', 'LineWidth', 2.2, 'DisplayName', sprintf('Full $\\lambda_{\\min}(H_{\\rm even}+C_*R_*B_*) = %.3f$', rate_J_ev));
-    semilogy(steps_vec, err_ulam_even, 'b-.', 'LineWidth', 1.8, 'DisplayName', 'Deterministic discretized STO orbit $\Phi_\delta(\mu_n,\theta_n)$');
-    set(gca, 'YScale', 'log'); grid on;
-    xlabel('Adaptation Steps $n$ [-]', 'Interpreter', 'latex');
-    ylabel('Parameter Error $\|\theta_n - \theta_*\|$ [-]', 'Interpreter', 'latex');
-    title('(b) Linear Response Speedup: Even Mode ($\psi_{1,3} = 1, x^2$)', 'Interpreter', 'latex');
-    legend('Location', 'northeast', 'FontSize', 8.5, 'Interpreter', 'latex');
-    ylim([2e-3, 1.2e-1]); xlim([0, N_steps_lr]);
+    semilogy(steps_vec, norm(v_slow_even) * ((1.0 - delta_lr * rate_H_ev) .^ steps_vec), ...
+        'r--', 'LineWidth', 2.0, 'DisplayName', sprintf('Frozen (%.4f)', rate_H_ev));
+    semilogy(steps_vec, norm(v_slow_even) * ((1.0 - delta_lr * rate_J_ev) .^ steps_vec), ...
+        'k-', 'LineWidth', 2.2, 'DisplayName', sprintf('Full (%.4f)', rate_J_ev));
+    semilogy(steps_vec, err_ulam_even, 'b-.', 'LineWidth', 1.8, 'DisplayName', 'Ulam $\Phi_\delta$');
+    set(gca, 'YScale', 'log', 'FontSize', 14); grid on;
+    xlabel('Steps $n$', 'Interpreter', 'latex', 'FontSize', 15);
+    title('(b) Even Mode ($\psi_{1,3}=1,x^2$)', 'Interpreter', 'latex', 'FontSize', 14.5);
+    legend('Location', 'northeast', 'FontSize', 14, 'Interpreter', 'latex');
+    ylim([2e-3, 3.0]); xlim([0, N_steps_lr]);
 
     % Panel (c): Stationary Density & Linear Response
     nexttile; hold on; box on;
+    set(gca, 'FontSize', 14);
     yyaxis left;
-    plot(x_grid, mu_star_lr / dx, 'b-', 'LineWidth', 1.8, 'DisplayName', 'Stationary Density $\mu_{\theta_*}(x)$');
-    ylabel('Probability Density $\mu_{\theta_*}(x)$ [$x^{-1}$]', 'Interpreter', 'latex');
+    plot(x_grid, mu_star_lr / dx, 'b-', 'LineWidth', 1.8, 'DisplayName', '$\mu_{\theta_*}(x)$');
+    ylabel('$\mu_{\theta_*}(x)$ [$x^{-1}$]', 'Interpreter', 'latex', 'FontSize', 15);
+    ylim([-0.05, 2.30]);
     yyaxis right;
-    plot(x_grid, dmu_dtheta1 / dx, 'r-', 'LineWidth', 1.8, 'DisplayName', 'Linear Response $D_{\theta_1}\mu_{\theta_*}(x)$');
-    yline(0, 'k:', 'LineWidth', 1.0, 'HandleVisibility', 'off');
-    ylabel('Sensitivity $[R_* B_* e_2](x)$ [$x^{-1}$]', 'Interpreter', 'latex');
-    xlabel('Physical State $x$ [-]', 'Interpreter', 'latex');
-    title('(c) Stationary Density \& Linear Response $R_*B_*$', 'Interpreter', 'latex');
-    legend('Location', 'northwest', 'FontSize', 8.5, 'Interpreter', 'latex');
+    plot(x_grid, dmu_dtheta1 / dx, 'r-', 'LineWidth', 1.8, 'DisplayName', '$D_{\theta_1}\mu_{\theta_*}(x)$');
+    yline(0, 'k:', 'LineWidth', 1.2, 'HandleVisibility', 'off');
+    ylabel('$[R_* B_* e_2](x)$ [$x^{-1}$]', 'Interpreter', 'latex', 'FontSize', 15);
+    ylim([-0.95, 4.55]);
+    xlabel('State $x$', 'Interpreter', 'latex', 'FontSize', 15);
+    title('(c) Density \& $R_*B_*$', 'Interpreter', 'latex', 'FontSize', 14.5);
+    legend('Location', 'northeast', 'NumColumns', 1, 'FontSize', 14, 'Interpreter', 'latex');
     xlim([-2, 2]); grid on;
 
     exportgraphics(fig4, fullfile(paths.figures, 'fig_linear_response_contribution.pdf'), 'ContentType', 'vector');

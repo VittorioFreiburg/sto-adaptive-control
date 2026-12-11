@@ -109,13 +109,14 @@
         X = X_next;
     end
     
-    fig_mlp = figure('Name', 'Non-Convex Fixed Point Proof', 'Position', [100, 100, 600, 400], 'Visible', 'off');
-    plot(1:N_steps, Loss, 'b-', 'LineWidth', 2.0, 'DisplayName', 'Empirical Loss');
+    fig_mlp = figure('Name', 'Non-Convex Fixed Point Proof', 'Position', [100, 100, 520, 350], 'Visible', 'off', 'Theme', 'light', 'Color', 'w');
+    plot(1:N_steps, Loss, 'b-', 'LineWidth', 2.0, 'DisplayName', 'Empirical loss');
     hold on;
-    yline(0.005, 'r--', 'LineWidth', 1.5, 'DisplayName', 'Noise Floor (\sigma^2/2)');
-    legend('Location', 'best');
-    title('Non-Convex STO Convergence (MLP)');
-    xlabel('Adaptation Steps (n)'); ylabel('Empirical Tracking Loss (MSE)');
+    yline(0.005, 'r--', 'LineWidth', 1.5, 'DisplayName', 'Nominal noise floor (\sigma^2/2 = 0.005)');
+    set(gca, 'FontSize', 13.5);
+    legend('Location', 'northeast', 'FontSize', 13);
+    xlabel('Adaptation Steps (n)', 'FontSize', 14.5); ylabel('Empirical tracking loss (half MSE)', 'FontSize', 14.5);
+    ylim([0.0042, 0.0112]);
     grid on;
     
     exportgraphics(fig_mlp, fullfile(paths.figures, 'fig5_mlp_convergence.pdf'), 'ContentType', 'vector');

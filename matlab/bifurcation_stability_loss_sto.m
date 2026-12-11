@@ -150,25 +150,25 @@ fprintf('Generating Visualizations...\n');
 set(groot, 'DefaultFigureVisible', 'off');
 
 %% Part 2: Bifurcation Diagram (Single Panel - Option A: Physical State X)
-fig_bif_diag = figure('Name', 'Part 2: Bifurcation Diagram', 'Position', [100, 100, 650, 420], 'Visible', 'off');
+fig_bif_diag = figure('Name', 'Part 2: Bifurcation Diagram', 'Position', [100, 100, 520, 350], 'Visible', 'off', 'Theme', 'light', 'Color', 'w');
 hold on; box on;
-scatter(bifurcation_data_delta, bifurcation_data_state, 1, 'k', '.', 'HandleVisibility', 'off');
-xline(delta_stable, 'g--', 'LineWidth', 1.5, 'DisplayName', sprintf('\\delta = %.2f (Damped alternating)', delta_stable));
+raster_scatter_layer(bifurcation_data_delta, bifurcation_data_state, [1.50, 2.25], [-2.2, 2.2]);
+xline(delta_stable, 'g--', 'LineWidth', 1.5, 'DisplayName', sprintf('\\delta = %.2f (Damped)', delta_stable));
 xline(delta_chaos, 'r--', 'LineWidth', 1.5, 'DisplayName', sprintf('\\delta = %.2f (Dispersed)', delta_chaos));
-xline(2.000, 'm:', 'LineWidth', 1.5, 'DisplayName', ['Theoretical \delta_c = 2/\lambda_{max}(H_*) ' char(8776) ' 2.000']);
-yline(x_ref, 'b--', 'LineWidth', 1.5, 'DisplayName', 'Target Setpoint x_{ref} = 0');
-title('Bifurcation Diagram: Physical State X vs Learning Rate \delta', 'Interpreter', 'tex');
-xlabel('Learning Rate \delta');
-ylabel('Asymptotic Physical State X');
-legend('Location', 'southwest');
+xline(2.000, 'm:', 'LineWidth', 1.5, 'DisplayName', ['\delta_c = 2/\lambda_{max}(H_*) ' char(8776) ' 2.000']);
+yline(x_ref, 'b--', 'LineWidth', 1.5, 'DisplayName', 'Setpoint x_{ref} = 0');
+set(gca, 'FontSize', 13.5);
+xlabel('Learning Rate \delta', 'FontSize', 14.5);
+ylabel('Asymptotic State X', 'FontSize', 14.5);
+legend('Location', 'southwest', 'FontSize', 13);
 ylim([-2.2, 2.2]);
 xlim([1.50, 2.25]);
 grid on;
 exportgraphics(fig_bif_diag, fullfile(paths.figures, 'fig_part2_bifurcation_diagram.pdf'), 'ContentType', 'vector');
 
 %% Part 2: Density Evolution & Shattering (1x2 Layout)
-fig_density = figure('Name', 'Part 2: Density Evolution', 'Position', [100, 100, 1100, 420], 'Visible', 'off');
-t_den = tiledlayout(1, 2, 'TileSpacing', 'Compact');
+fig_density = figure('Name', 'Part 2: Density Evolution', 'Position', [100, 100, 820, 340], 'Visible', 'off', 'Theme', 'light', 'Color', 'w');
+t_den = tiledlayout(1, 2, 'TileSpacing', 'Compact', 'Padding', 'Compact');
 
 n_c = 256;
 colormap_array = [linspace(0, 1, n_c)', zeros(n_c, 1), zeros(n_c, 1)]; 
@@ -176,24 +176,29 @@ colormap_array(128:end, 2) = linspace(0, 1, 129)';
 colormap_array(192:end, 3) = linspace(0, 1, 65)';
 
 c_max = max(max(P_den_stable(:).^0.1), max(P_den_chaos(:).^0.1));
+dy_den = 4.0 / size(P_den_stable, 1);
+rgb_stable = density_to_rgb(P_den_stable.^0.1, c_max, colormap_array);
+rgb_chaos  = density_to_rgb(P_den_chaos.^0.1, c_max, colormap_array);
 
 nexttile;
-imagesc([1, N_steps_adapt], [-2, 2], P_den_stable.^0.1); 
-colormap(gca, colormap_array); set(gca, 'YDir', 'normal'); 
+image('XData', [1, N_steps_adapt], 'YData', [-2 + 0.5*dy_den, 2 - 0.5*dy_den], 'CData', rgb_stable);
+colormap(gca, colormap_array); set(gca, 'YDir', 'normal', 'FontSize', 13.5); 
 clim([0, c_max]);
-colorbar;
+xlim([1, N_steps_adapt]); ylim([-2, 2]);
 yline(0, '--w', 'LineWidth', 1.2);
-title(sprintf('Damped Alternating Concentration (\\delta = %.2f)', delta_stable)); 
-xlabel('Adaptation Steps (n)'); ylabel('State X');
+title(sprintf('Damped Alternating (\\delta = %.2f)', delta_stable), 'FontSize', 14); 
+xlabel('Adaptation Steps n', 'FontSize', 14); ylabel('State X', 'FontSize', 14);
 
 nexttile;
-imagesc([1, N_steps_adapt], [-2, 2], P_den_chaos.^0.1); 
-colormap(gca, colormap_array); set(gca, 'YDir', 'normal'); 
+image('XData', [1, N_steps_adapt], 'YData', [-2 + 0.5*dy_den, 2 - 0.5*dy_den], 'CData', rgb_chaos);
+colormap(gca, colormap_array); set(gca, 'YDir', 'normal', 'FontSize', 13.5); 
 clim([0, c_max]);
-colorbar;
+xlim([1, N_steps_adapt]); ylim([-2, 2]);
 yline(0, '--w', 'LineWidth', 1.2);
-title(sprintf('Density Dispersion (\\delta = %.2f)', delta_chaos)); 
-xlabel('Adaptation Steps (n)'); ylabel('State X');
+title(sprintf('Density Dispersion (\\delta = %.2f)', delta_chaos), 'FontSize', 14); 
+xlabel('Adaptation Steps n', 'FontSize', 14); ylabel('State X', 'FontSize', 14);
+cb = colorbar; cb.Layout.Tile = 'east'; cb.FontSize = 13.5;
+cb.Label.String = '(PDF)^{0.1}'; cb.Label.FontSize = 14.5;
 
 exportgraphics(fig_density, fullfile(paths.figures, 'fig_part2_density_shattering.pdf'), 'ContentType', 'vector');
 
@@ -220,6 +225,11 @@ end
 phi_H = [ones(1, N_H); X_H; X_H.^2; X_H.^3];
 lam_H = eig((phi_H * phi_H') / N_H);
 fprintf('sigma=%.2f: lambda_max(H_*)=%.4f, delta_c=2/lambda_max=%.4f\n', noise_std, max(lam_H), 2/max(lam_H));
+
+function rgb = density_to_rgb(A, c_max, cmap)
+    idx = round(min(max(A / c_max, 0), 1) * (size(cmap, 1) - 1)) + 1;
+    rgb = uint8(255 * reshape(cmap(idx(:), :), [size(A, 1), size(A, 2), 3]));
+end
 
 function x = reflect(x)
     % Perfect infinitely-periodic continuous reflection into [-2, 2]

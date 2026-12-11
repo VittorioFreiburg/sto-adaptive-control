@@ -30,66 +30,46 @@ Gaussian noise of variance $\sigma^2>0$ is the principal example.
 
 We use the control $u_n=-0.25x_n-g(x_n,\theta_n)$: the baseline changes
 the linear coefficient to $0.8$, while the compensator aims to cancel
-the deterministic residual
-\begin{align}
-  d(x)&:=0.15x^3,
-  \label{eq:duffing-residual}\\
-  \norm{d}_{L^\infty(X)}&=1.2.
-  \label{eq:duffing-residual-bound}
-\end{align}
+the deterministic residual $d(x):=0.15x^3$, with $\norm{d}_{L^\infty(X)}=1.2$.
 The compensator has the linear readout form
-\begin{equation}
-  g(x,\theta)=\theta^{\mathsf T}\psi(x),
-  \qquad \psi=(\psi_1,\ldots,\psi_p)^{\mathsf T}:X\to\R^p,
-  \label{eq:duffing-neural-readout}
-\end{equation}
-where the features $\psi_j$ are fixed $C^1$ functions. Learning updates
-their coefficients, so $g$ may be nonlinear in $x$ but is linear in
-$\theta$. The features may be outputs of fixed hidden layers of a neural
-network; alternatively, $\psi(x)=(1,x,x^2,x^3)^{\mathsf T}$ gives a
-polynomial compensator that can represent $d$ exactly. Set
+$g(x,\theta)=\theta^{\mathsf T}\psi(x)$, where
+$\psi=(\psi_1,\ldots,\psi_p)^{\mathsf T}:X\to\R^p$ has fixed $C^1$ features
+$\psi_j$. Learning updates their coefficients, so $g$ may be nonlinear in $x$
+but is linear in $\theta$. The features may be outputs of fixed hidden layers
+of a neural network; alternatively, $\psi(x)=(1,x,x^2,x^3)^{\mathsf T}$ gives
+a polynomial compensator that can represent $d$ exactly. Set
 \begin{equation}
   S_\psi:=\sup_{x\in X}\norm{\psi(x)}<\infty.
   \label{eq:duffing-Spsi}
 \end{equation}
 The closed-loop dynamics is therefore
-\begin{equation}
-  x_{n+1}=\mathfrak r_2\!\left(
-    0.8x_n+d(x_n)-g(x_n,\theta_n)+\xi_n\right).
-  \label{eq:duffing-adaptive-plant}
-\end{equation}
+$x_{n+1}=\mathfrak r_2\!\left(0.8x_n+d(x_n)-g(x_n,\theta_n)+\xi_n\right)$.
 Under exact compensation, $g(\cdot,\theta)=d$, its update is
 $0.8$-Lipschitz in $x_n$ for each fixed noise realization. Since noise
 persists, the stationary object is a probability distribution, not the
 point $0$. Learning targets the residual $d$, rather than the process noise.
 
 For a frozen controller, write
-\begin{align}
-  F_\theta(x)&:=0.8x+d(x)-\theta^{\mathsf T}\psi(x),
-  \label{eq:duffing-Ftheta}\\
-  x_{n+1}&=\mathfrak r_2\!\left(F_\theta(x_n)+\xi_n\right).
-  \label{eq:reflected-duffing}
-\end{align}
+\[
+  F_\theta(x):=0.8x+d(x)-\theta^{\mathsf T}\psi(x),
+  \qquad
+  x_{n+1}=\mathfrak r_2\!\left(F_\theta(x_n)+\xi_n\right).
+\]
 Let $P_\theta$ be its transfer operator and $\mu_\theta$ its unique
 invariant probability, whose existence is established below.
 
 The learning objective penalizes the compensation error and, optionally,
 departure from a nominal parameter $\theta_c\in\R^p$:
-\begin{align}
-  \ell_0(x,\theta)&:=\frac12\bigl(g(x,\theta)-d(x)\bigr)^2,
-  \label{eq:duffing-compensation-loss}\\
-  \ell(x,\theta)&:=\ell_0(x,\theta)
-    +\frac\lambda2\norm{\theta-\theta_c}^2,\qquad \lambda\ge0.
+\begin{equation}
+  \ell_0(x,\theta):=\frac12\bigl(g(x,\theta)-d(x)\bigr)^2,
+  \qquad
+  \ell(x,\theta):=\ell_0(x,\theta)+\frac\lambda2\norm{\theta-\theta_c}^2,
+  \quad \lambda\ge0.
   \label{eq:duffing-regularized-loss}
-\end{align}
+\end{equation}
 Since $\psi$ is independent of $\theta$,
-\begin{align}
-  \nabla_\theta\ell_0(x,\theta)
-    &=\bigl(g(x,\theta)-d(x)\bigr)\psi(x),
-  \label{eq:duffing-grad-loss}\\
-  D_\theta^2\ell_0(x,\theta)&=\psi(x)\psi(x)^{\mathsf T}\succeq0.
-  \label{eq:duffing-hessian-loss}
-\end{align}
+$\nabla_\theta\ell_0(x,\theta)=\bigl(g(x,\theta)-d(x)\bigr)\psi(x)$ and
+$D_\theta^2\ell_0(x,\theta)=\psi(x)\psi(x)^{\mathsf T}\succeq0$.
 Here $A\succeq B$ means that $A-B$ is positive semidefinite;
 the quadratic form of the last matrix is $(v^{\mathsf T}\psi(x))^2$.
 Thus the distributional and reduced learning fields are
@@ -103,12 +83,7 @@ Thus the distributional and reduced learning fields are
   \label{eq:duffing-reduced-field}
 \end{align}
 The autonomous pair dynamics is
-\begin{equation}
-  \mu_{n+1}=P_{\theta_n}\mu_n,
-  \qquad \theta_{n+1}=\theta_n-\delta\Gammahat G(\mu_n,\theta_n),
-  \qquad \delta>0.
-  \label{eq:duffing-parameter-update}
-\end{equation}
+$\mu_{n+1}=P_{\theta_n}\mu_n$, $\theta_{n+1}=\theta_n-\delta\Gammahat G(\mu_n,\theta_n)$ ($\delta>0$).
 
 \subsection{Mixing and linear response}
 
@@ -174,12 +149,8 @@ and resolvent bounds follow from the contraction and the Neumann series.
 Positive noise supplies mixing uniformly on bounded parameter regions,
 without any hyperbolicity assumption on the cubic drift. It also yields
 strong differentiability. Indeed, set
-\begin{align}
-  M_F&:=\sup_{x\in X}\norm{D_\theta F_\theta(x)}=S_\psi,
-  \label{eq:duffing-MF}\\
-  C_P&:=\norm{q_\sigma'}_{L^1}S_\psi.
-  \label{eq:duffing-CP}
-\end{align}
+$M_F:=\sup_{x\in X}\norm{D_\theta F_\theta(x)}=S_\psi$ and
+$C_P:=\norm{q_\sigma'}_{L^1}S_\psi$.
 
 \begin{proposition}[Differentiability of the frozen family]
 \label{prop:duffing-P-differentiability}
@@ -190,15 +161,8 @@ is continuously Fr\'echet differentiable, with
   \label{eq:duffing-DP-bound}
 \end{equation}
 The stationary branch is continuously Fr\'echet differentiable and satisfies
-\begin{align}
-  D_\theta\mu_\theta[v]
-    &=R_\theta\bigl(D_\theta P_\theta[v]\bigr)\mu_\theta,
-  \label{eq:duffing-LR}\\
-  \norm{D_\theta\mu_\theta[v]}_{\rm TV}
-    &\le\frac{C_P}{\varepsilon_{\mathcal U}}\norm{v},
-    \qquad \theta\in\mathcal U.
-  \label{eq:duffing-Dmu-bound}
-\end{align}
+$D_\theta\mu_\theta[v]=R_\theta\bigl(D_\theta P_\theta[v]\bigr)\mu_\theta$
+and $\norm{D_\theta\mu_\theta[v]}_{\rm TV}\le\frac{C_P}{\varepsilon_{\mathcal U}}\norm{v}$ ($\theta\in\mathcal U$).
 \end{proposition}
 
 \begin{proof}
@@ -266,42 +230,25 @@ so the degree is $1$. The existence property of Brouwer degree gives a zero,
 and the equilibrium correspondence yields \eqref{eq:duffing-equilibrium}.
 \end{proof}
 
-In particular, for $\theta_c=0$ the radius condition is simply
-\begin{equation}
-  r>1.2S_\psi/\lambda.
-  \label{eq:duffing-zero-anchor-radius}
-\end{equation}
+In particular, for $\theta_c=0$ the radius condition is simply $r>1.2S_\psi/\lambda$.
 
 To obtain uniqueness and stability, we compare the regularization with
-the statistical feedback. Choose
-\begin{align}
-  \mathcal U_T&:=B_T(0),\qquad T>\norm{\theta_c}+r,
-  \label{eq:duffing-UT}\\
-  |F_\theta(x)|&\le\widehat M_T:=2.8+TS_\psi,
-    \qquad \theta\in\overline{\mathcal U_T},\ x\in X.
-  \label{eq:duffing-MT-explicit}
-\end{align}
+the statistical feedback. Choose $\mathcal U_T:=B_T(0)$ with $T>\norm{\theta_c}+r$, so that
+$|F_\theta(x)|\le\widehat M_T:=2.8+TS_\psi$ ($\theta\in\overline{\mathcal U_T},\ x\in X$).
 A valid Doeblin constant is
 $\underline\varepsilon_T:=4\min_{|z|\le4.8+TS_\psi}q_\sigma(z)>0$.
 For Gaussian noise this and the derivative bound become
-\begin{align}
+\begin{equation}
   \underline\varepsilon_T
-    &=\frac{4}{\sqrt{2\pi}\sigma}
+    =\frac{4}{\sqrt{2\pi}\sigma}
       \exp\!\left(-\frac{(4.8+TS_\psi)^2}{2\sigma^2}\right),
-  \label{eq:duffing-epsilonT-explicit}\\
-  \norm{q_\sigma'}_{L^1}&=\frac{\sqrt{2/\pi}}{\sigma},
+  \qquad
+  \norm{q_\sigma'}_{L^1}=\frac{\sqrt{2/\pi}}{\sigma},
   \qquad C_P=\frac{\sqrt{2/\pi}}{\sigma}S_\psi.
-  \label{eq:duffing-gaussian-CP}
-\end{align}
-Set
-\begin{align}
-  M_{1,T}&:=(TS_\psi+1.2)S_\psi
-    \ge\sup_{x\in X,\,\theta\in\overline{\mathcal U_T}}
-      \norm{\nabla_\theta\ell_0(x,\theta)},
-  \label{eq:duffing-M1T-explicit}\\
-  L_{\rm fb}(T)&:=M_{1,T}\frac{C_P}{\underline\varepsilon_T}.
-  \label{eq:duffing-Lfb}
-\end{align}
+  \label{eq:duffing-epsilonT-explicit}
+\end{equation}
+Set $M_{1,T}:=(TS_\psi+1.2)S_\psi\ge\sup_{x\in X,\,\theta\in\overline{\mathcal U_T}}\norm{\nabla_\theta\ell_0(x,\theta)}$
+and $L_{\rm fb}(T):=M_{1,T}C_P/\underline\varepsilon_T$.
 Differentiating the reduced field gives
 \begin{equation}
   Dh(\theta)[v]
@@ -440,7 +387,7 @@ quadratic penalty, with an equilibrium shift of order $\lambda$.
 
 \begin{proposition}[Persistence under small regularization]
 \label{prop:duffing-small-regularization}
-Assume that $\psi_1,\ldots,\psi_p$ are linearly independent as functions
+Assume that $\psi_1,\ldots,\allowbreak\psi_p$ are linearly independent as functions
 on $X$ and that $g(\cdot,\theta_{\mathrm{opt}})=d$ for some
 $\theta_{\mathrm{opt}}\in\R^p$. Define
 \[
