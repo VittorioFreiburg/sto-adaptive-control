@@ -1,7 +1,7 @@
 # Autonomous Adaptive Control as a Self-Consistent Transfer Operator
 ### Code, Simulation Suite, and Reproducibility Archive
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24112628.svg)](https://doi.org/10.5281/zenodo.24112628)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24112800.svg)](https://doi.org/10.5281/zenodo.24112800)
 [![arXiv](https://img.shields.io/badge/arXiv-2611.15649-b31b1b.svg)](https://arxiv.org/abs/2611.15649)
 [![GitHub Release](https://img.shields.io/github/v/release/VittorioFreiburg/sto-adaptive-control?label=GitHub%20Release&color=181717&logo=github)](https://github.com/VittorioFreiburg/sto-adaptive-control/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -188,7 +188,7 @@ pdflatex JMLR_supplement.tex && pdflatex JMLR_supplement.tex
 
 ## Citation
 
-The Zenodo **Concept DOI** [`10.5281/zenodo.24112628`](https://doi.org/10.5281/zenodo.24112628) always resolves to the latest archived release of this repository (version `v1.0.0` is permanently archived at [`10.5281/zenodo.24112629`](https://doi.org/10.5281/zenodo.24112629)). If you use this codebase or the theoretical results in your research, please cite:
+The Zenodo **Concept DOI** [`10.5281/zenodo.24112800`](https://doi.org/10.5281/zenodo.24112800) always resolves to the latest archived release of this repository (`v1.1.0` is archived at [`10.5281/zenodo.25107039`](https://doi.org/10.5281/zenodo.25107039); `v1.0.0` is archived at [`10.5281/zenodo.24112802`](https://doi.org/10.5281/zenodo.24112802)). If you use this codebase or the theoretical results in your research, please cite:
 
 ```bibtex
 @article{GalatoloLippi2026STO,
@@ -207,7 +207,7 @@ The Zenodo **Concept DOI** [`10.5281/zenodo.24112628`](https://doi.org/10.5281/z
   author    = {Galatolo, Stefano and Lippi, Vittorio},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.24112628},
+  doi       = {10.5281/zenodo.24112800},
   url       = {https://github.com/VittorioFreiburg/sto-adaptive-control}
 }
 ```

@@ -36,12 +36,15 @@ keywords:
 repository-code: "https://github.com/VittorioFreiburg/sto-adaptive-control"
 license: MIT
 version: "1.1.0"
-doi: "10.5281/zenodo.24112628"
+doi: "10.5281/zenodo.24112800"
 date-released: "2026-12-11"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.24112628"
+    value: "10.5281/zenodo.24112800"
     description: "Zenodo Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25107039"
+    description: "Zenodo Version DOI (v1.1.0)"
   - type: doi
     value: "10.48550/arXiv.2611.15649"
     description: "arXiv preprint DOI"
